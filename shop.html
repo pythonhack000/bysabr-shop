@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop the bysabr collection. Minimalist, luxury fashion pieces for the modern wardrobe.">
+    <title>Shop | bysabr</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+    <header class="header">
+        <div class="header__inner">
+            <!-- Logo -->
+            <div class="header__logo">
+                <a href="index.html">bysabr</a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="header__nav">
+                <a href="shop.html" class="header__nav-link">Shop</a>
+                <a href="contacts.html" class="header__nav-link">Contacts</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="header__actions">
+                <!-- Search -->
+                <button class="header__action-btn" data-search-toggle aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+
+                <!-- Account -->
+                <div style="position: relative;">
+                    <button class="header__action-btn" data-account-toggle aria-label="Account">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </button>
+                    <!-- Account Dropdown -->
+                    <div class="account-dropdown">
+                        <a href="#" class="account-dropdown__item">Sign In</a>
+                        <a href="#" class="account-dropdown__item">Orders</a>
+                        <a href="#" class="account-dropdown__item">Profile</a>
+                        <a href="admin.html" class="account-dropdown__item">Admin Panel</a>
+                    </div>
+                </div>
+
+                <!-- Cart -->
+                <button class="header__action-btn" data-cart-toggle aria-label="Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span class="cart-count" data-count="0">0</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="header__mobile-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         SHOP PAGE CONTENT
+         ======================================== -->
+    <main class="shop-page">
+        <div class="container">
+            <!-- Shop Header -->
+            <header class="shop-header fade-in">
+                <h1 class="shop-header__title">Shop All</h1>
+                <p id="product-count" class="shop-header__count">12 products found</p>
+            </header>
+
+            <!-- Filters -->
+            <div class="shop-filters fade-in">
+                <div class="shop-filters__inner">
+                    <div class="shop-filters__left">
+                        <!-- Category Filter -->
+                        <div class="filter-group">
+                            <button class="filter-group__toggle">
+                                Category
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6"/>
+                                </svg>
+                            </button>
+                            <div class="filter-dropdown" id="category-filter-dropdown">
+                                <div class="filter-dropdown__item active" data-category="all">
+                                    All Products
+                                    <span class="filter-dropdown__count"></span>
+                                </div>
+                                <!-- Populated dynamically by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="filter-group">
+                            <button class="filter-group__toggle">
+                                Price
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6"/>
+                                </svg>
+                            </button>
+                            <div class="filter-dropdown">
+                                <div class="price-range">
+                                    <div class="price-range__inputs">
+                                        <input type="number" id="price-min" class="price-range__input" placeholder="Min" value="0">
+                                        <span class="price-range__separator">—</span>
+                                        <input type="number" id="price-max" class="price-range__input" placeholder="Max" value="1000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shop-filters__right">
+                        <!-- Search -->
+                        <div class="shop-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            <input type="text" id="shop-search" class="shop-search__input" placeholder="Search...">
+                        </div>
+
+                        <!-- Sort -->
+                        <select id="sort-select" class="sort-select">
+                            <option value="newest">Newest</option>
+                            <option value="popular">Popular</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="shop-grid" class="products-grid fade-in">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <!-- Social Links -->
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Logo -->
+                <div class="footer__logo">bysabr</div>
+
+                <!-- Links -->
+                <div class="footer__links">
+                    <a href="#" class="footer__link">Privacy Policy</a>
+                    <a href="#" class="footer__link">Terms of Service</a>
+                    <a href="#" class="footer__link">Shipping & Returns</a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="footer__copyright">© 2026 bysabr. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         CART SIDEBAR
+         ======================================== -->
+    <div class="cart-overlay"></div>
+    <aside class="cart-sidebar">
+        <div class="cart-sidebar__header">
+            <h3 class="cart-sidebar__title">Your Cart</h3>
+            <button class="cart-sidebar__close" aria-label="Close cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-sidebar__items">
+            <!-- Cart items will be rendered by JavaScript -->
+        </div>
+
+        <div class="cart-sidebar__promo">
+            <button class="promo-toggle" onclick="togglePromoForm()">Add promo code</button>
+            <form class="promo-form" style="display: none;" onsubmit="event.preventDefault(); applyPromoCode();">
+                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code">
+                <button type="submit" class="promo-form__btn">Apply</button>
+            </form>
+            <p id="promo-message" class="promo-message"></p>
+        </div>
+
+        <div class="cart-sidebar__summary">
+            <div class="cart-summary__row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0</span>
+            </div>
+            <div class="cart-summary__row discount" style="display: none;">
+                <span>Discount</span>
+                <span id="cart-discount">-$0</span>
+            </div>
+            <div class="cart-summary__row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+            <div class="cart-summary__row total">
+                <span>Total</span>
+                <span id="cart-total">$0</span>
+            </div>
+        </div>
+
+        <div class="cart-sidebar__actions">
+            <button class="btn btn--primary btn--full">Checkout</button>
+            <span class="cart-sidebar__continue" onclick="closeCart()">Continue Shopping</span>
+        </div>
+    </aside>
+
+    <!-- ========================================
+         SEARCH MODAL
+         ======================================== -->
+    <div class="search-modal">
+        <button class="search-modal__close" aria-label="Close search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="search-modal__inner">
+            <form class="search-modal__form" onsubmit="event.preventDefault();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" class="search-modal__input" placeholder="Search products...">
+            </form>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Recent Searches</h4>
+                <div id="recent-searches" class="search-modal__recent-searches">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Recently Viewed</h4>
+                <div id="recent-views" class="search-modal__recent-views">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Search Results</h4>
+                <div id="search-results">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PRODUCT MODAL
+         ======================================== -->
+    <div class="modal-backdrop"></div>
+    <div id="product-modal" class="product-modal">
+        <button class="product-modal__close" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="product-modal__inner">
+            <div class="product-modal__gallery">
+                <img src="" alt="Product image" class="product-modal__main-image">
+                <div class="product-modal__thumbnails">
+                    <!-- Thumbnails rendered by JavaScript -->
+                </div>
+            </div>
+            <div class="product-modal__content">
+                <h2 class="product-modal__name">Product Name</h2>
+                <p class="product-modal__price">$0</p>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Color</p>
+                    <div class="color-swatches">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Size</p>
+                    <div class="size-options">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Quantity</p>
+                    <div class="quantity-selector">
+                        <button class="quantity-selector__btn" onclick="updateQuantity(-1)">−</button>
+                        <span class="quantity-selector__value">1</span>
+                        <button class="quantity-selector__btn" onclick="updateQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="product-modal__actions">
+                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()">Add to Cart</button>
+                    <button class="btn btn--outline btn--full" onclick="buyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

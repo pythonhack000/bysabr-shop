@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | bysabr</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- ========================================
+         ADMIN LOGIN SCREEN
+         ======================================== -->
+    <div id="admin-login" class="admin-login">
+        <div class="admin-login__card">
+            <div class="admin-login__logo">bysabr</div>
+            <h1 class="admin-login__title">Admin Panel</h1>
+            <p class="admin-login__subtitle">Enter your credentials to continue</p>
+            
+            <form id="login-form" class="admin-login__form">
+                <div class="admin-form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="admin" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter password" required>
+                </div>
+                <p id="login-error" class="admin-login__error"></p>
+                <button type="submit" class="btn btn--primary btn--full">Sign In</button>
+            </form>
+            
+            <a href="index.html" class="admin-login__back">← Back to Store</a>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ADMIN DASHBOARD
+         ======================================== -->
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">
+                <a href="index.html">bysabr</a>
+                <span class="admin-sidebar__badge">Admin</span>
+            </div>
+            
+            <nav class="admin-sidebar__nav">
+                <button class="admin-nav-item active" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="admin-nav-item" data-section="products">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    Products
+                </button>
+                <button class="admin-nav-item" data-section="categories">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    Categories
+                </button>
+                <button class="admin-nav-item" data-section="orders">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    Orders
+                </button>
+                <button class="admin-nav-item" data-section="customers">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 010 7.75"/>
+                    </svg>
+                    Customers
+                </button>
+                <button class="admin-nav-item" data-section="messages">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                    </svg>
+                    Messages
+                    <span id="messages-badge" class="admin-nav-badge" style="display:none;">0</span>
+                </button>
+                <button class="admin-nav-item" data-section="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    Settings
+                </button>
+            </nav>
+            
+            <div class="admin-sidebar__footer">
+                <button id="admin-logout" class="admin-nav-item admin-nav-item--logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
+                </button>
+                <a href="index.html" class="admin-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                    View Store
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <button class="admin-topbar__toggle" id="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h2 class="admin-topbar__title" id="section-title">Dashboard</h2>
+                <div class="admin-topbar__actions">
+                    <span class="admin-topbar__user">Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="admin-section active">
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 01-8 0"/>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-card__info">
+                            <span class="admin-stat-card__value" id="stat-products">0</span>
+                            <span class="admin-stat-card__label">Total Products</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-card__icon admin-stat-card__icon--blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-card__info">
+                            <span class="admin-stat-card__value" id="stat-orders">0</span>
+                            <span class="admin-stat-card__label">Total Orders</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-card__icon admin-stat-card__icon--green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-card__info">
+                            <span class="admin-stat-card__value" id="stat-revenue">$0</span>
+                            <span class="admin-stat-card__label">Revenue</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-card__icon admin-stat-card__icon--purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-card__info">
+                            <span class="admin-stat-card__value" id="stat-customers">0</span>
+                            <span class="admin-stat-card__label">Customers</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-card__icon" style="background:rgba(201,169,89,0.1);color:var(--color-gold);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                            </svg>
+                        </div>
+                        <div class="admin-stat-card__info">
+                            <span class="admin-stat-card__value" id="stat-messages">0</span>
+                            <span class="admin-stat-card__label">Unread Messages</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card__header">
+                            <h3>Recent Orders</h3>
+                        </div>
+                        <div class="admin-card__body" id="dashboard-recent-orders">
+                            <p class="admin-empty">No orders yet</p>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card__header">
+                            <h3>Top Products</h3>
+                        </div>
+                        <div class="admin-card__body" id="dashboard-top-products">
+                            <p class="admin-empty">No data available</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="section-products" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>All Products</h3>
+                    <button class="btn btn--primary" id="add-product-btn">+ Add Product</button>
+                </div>
+                
+                <div class="admin-toolbar">
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="admin-product-search" placeholder="Search products...">
+                    </div>
+                    <select id="admin-category-filter" class="admin-select">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="section-categories" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Categories</h3>
+                    <button class="btn btn--primary" id="add-category-btn">+ Add Category</button>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-card__body">
+                        <div id="categories-list" class="admin-categories-list">
+                            <!-- Rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="section-orders" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>All Orders</h3>
+                    <select id="order-status-filter" class="admin-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="section-customers" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Customers</h3>
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Orders</th>
+                                <th>Total Spent</th>
+                                <th>Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-table-body">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="section-messages" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Contact Messages</h3>
+                    <div style="display:flex;gap:0.5rem;">
+                        <button class="btn btn--outline btn--sm" id="mark-all-read-btn">Mark All Read</button>
+                        <button class="btn btn--outline btn--sm admin-btn--danger" id="delete-all-messages-btn">Delete All</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card__body">
+                        <div id="messages-list" class="admin-messages-list">
+                            <!-- Rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Message Detail Modal -->
+            <div id="message-detail-modal" class="admin-modal">
+                <div class="admin-modal__backdrop"></div>
+                <div class="admin-modal__content" style="max-width:600px;">
+                    <div class="admin-modal__header">
+                        <h3>Message Details</h3>
+                        <button class="admin-modal__close" onclick="document.getElementById('message-detail-modal').classList.remove('active')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="admin-modal__body" id="message-detail-body">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <section id="section-settings" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Store Settings</h3>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card__header">
+                        <h3>Contact Email</h3>
+                    </div>
+                    <div class="admin-card__body">
+                        <p style="margin-bottom:1rem;color:var(--color-light-gray);font-size:0.85rem;">When a customer submits the contact form, a mailto link will open to this email. Messages are also saved in the Messages section.</p>
+                        <form id="contact-email-form" class="admin-settings-form">
+                            <div class="admin-form-group">
+                                <label for="contact-email-setting">Gmail / Email Address</label>
+                                <input type="email" id="contact-email-setting" placeholder="yourshop@gmail.com">
+                            </div>
+                            <p id="contact-email-message" class="admin-message"></p>
+                            <button type="submit" class="btn btn--primary">Save Email</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="admin-card" style="margin-top: 2rem;">
+                    <div class="admin-card__header">
+                        <h3>Change Admin Password</h3>
+                    </div>
+                    <div class="admin-card__body">
+                        <form id="change-password-form" class="admin-settings-form">
+                            <div class="admin-form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" required minlength="4">
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" required minlength="4">
+                            </div>
+                            <p id="password-message" class="admin-message"></p>
+                            <button type="submit" class="btn btn--primary">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: 2rem;">
+                    <div class="admin-card__header">
+                        <h3>Promo Codes</h3>
+                        <button class="btn btn--primary btn--sm" id="add-promo-btn">+ Add Code</button>
+                    </div>
+                    <div class="admin-card__body">
+                        <div id="promo-codes-list">
+                            <!-- Rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: 2rem;">
+                    <div class="admin-card__header">
+                        <h3>Data Management</h3>
+                    </div>
+                    <div class="admin-card__body">
+                        <div class="admin-data-actions">
+                            <button class="btn btn--outline" id="export-data-btn">Export All Data</button>
+                            <button class="btn btn--outline" id="import-data-btn">Import Data</button>
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                            <button class="btn btn--outline admin-btn--danger" id="reset-data-btn">Reset All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================
+         PRODUCT FORM MODAL
+         ======================================== -->
+    <div id="product-form-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content">
+            <div class="admin-modal__header">
+                <h3 id="product-form-title">Add New Product</h3>
+                <button class="admin-modal__close" onclick="closeProductForm()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="product-form" class="admin-modal__body">
+                <input type="hidden" id="product-edit-id">
+                
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label for="product-form-name">Product Name *</label>
+                        <input type="text" id="product-form-name" required placeholder="e.g. Classic Black Watch">
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="product-form-category">Category *</label>
+                        <select id="product-form-category" required class="admin-select">
+                            <option value="">Select category...</option>
+                            <!-- Populated dynamically from categories -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label for="product-form-price">Price ($) *</label>
+                        <input type="number" id="product-form-price" required min="0" step="0.01" placeholder="299">
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="product-form-new">Status</label>
+                        <select id="product-form-new" class="admin-select">
+                            <option value="true">New Arrival</option>
+                            <option value="false">Regular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="product-form-description">Description *</label>
+                    <textarea id="product-form-description" required rows="3" placeholder="Describe the product..."></textarea>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="product-form-images">Image URLs (one per line)</label>
+                    <textarea id="product-form-images" rows="2" placeholder="images/product.jpg"></textarea>
+                    <small class="admin-form-hint">Enter image file paths or URLs, one per line</small>
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Image Upload</label>
+                    <div class="admin-upload-area" id="upload-area">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Click or drag to upload images</p>
+                        <input type="file" id="product-form-file" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div id="image-preview" class="admin-image-preview"></div>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label>Colors</label>
+                        <div id="colors-container" class="admin-colors-container">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <button type="button" class="btn btn--outline btn--sm" onclick="addColorField()">+ Add Color</button>
+                    </div>
+                    <div class="admin-form-group">
+                        <label>Sizes</label>
+                        <div id="sizes-container" class="admin-sizes-container">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="admin-sizes-quick">
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('clothing')">Clothing Sizes</button>
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('onesize')">One Size</button>
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('shoes')">Shoe Sizes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-modal__footer">
+                    <button type="button" class="btn btn--outline" onclick="closeProductForm()">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="product-form-submit">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ORDER DETAIL MODAL
+         ======================================== -->
+    <div id="order-detail-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content">
+            <div class="admin-modal__header">
+                <h3 id="order-detail-title">Order Details</h3>
+                <button class="admin-modal__close" onclick="closeOrderDetail()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="admin-modal__body" id="order-detail-body">
+                <!-- Rendered by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PROMO CODE FORM MODAL
+         ======================================== -->
+    <div id="promo-form-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content admin-modal__content--sm">
+            <div class="admin-modal__header">
+                <h3>Add Promo Code</h3>
+                <button class="admin-modal__close" onclick="closePromoForm()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="promo-code-form" class="admin-modal__body">
+                <div class="admin-form-group">
+                    <label for="promo-code-input">Promo Code</label>
+                    <input type="text" id="promo-code-input" required placeholder="e.g. SAVE20" style="text-transform: uppercase;">
+                </div>
+                <div class="admin-form-group">
+                    <label for="promo-discount-input">Discount (%)</label>
+                    <input type="number" id="promo-discount-input" required min="1" max="100" placeholder="20">
+                </div>
+                <div class="admin-modal__footer">
+                    <button type="button" class="btn btn--outline" onclick="closePromoForm()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         CATEGORY FORM MODAL
+         ======================================== -->
+    <div id="category-form-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content admin-modal__content--sm">
+            <div class="admin-modal__header">
+                <h3 id="category-form-title">Add Category</h3>
+                <button class="admin-modal__close" onclick="closeCategoryForm()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="category-form" class="admin-modal__body">
+                <input type="hidden" id="category-edit-id">
+                <div class="admin-form-group">
+                    <label for="category-name-input">Category Name</label>
+                    <input type="text" id="category-name-input" required placeholder="e.g. Shoes">
+                </div>
+                <div class="admin-form-group">
+                    <label for="category-parent-select">Parent Category</label>
+                    <select id="category-parent-select" class="admin-select">
+                        <option value="">&mdash; None (Main Category) &mdash;</option>
+                        <!-- Populated dynamically -->
+                    </select>
+                    <small class="admin-form-hint">Leave empty to create a main category, or select a parent for subcategory</small>
+                </div>
+                <div class="admin-modal__footer">
+                    <button type="button" class="btn btn--outline" onclick="closeCategoryForm()">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="category-form-submit">Add Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="admin-notification" class="admin-notification"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

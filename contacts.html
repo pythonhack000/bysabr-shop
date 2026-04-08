@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact bysabr. Get in touch with our customer service team.">
+    <title>Contact Us | bysabr</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+    <header class="header">
+        <div class="header__inner">
+            <!-- Logo -->
+            <div class="header__logo">
+                <a href="index.html">bysabr</a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="header__nav">
+                <a href="shop.html" class="header__nav-link">Shop</a>
+                <a href="contacts.html" class="header__nav-link">Contacts</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="header__actions">
+                <!-- Search -->
+                <button class="header__action-btn" data-search-toggle aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+
+                <!-- Account -->
+                <div style="position: relative;">
+                    <button class="header__action-btn" data-account-toggle aria-label="Account">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </button>
+                    <!-- Account Dropdown -->
+                    <div class="account-dropdown">
+                        <a href="#" class="account-dropdown__item">Sign In</a>
+                        <a href="#" class="account-dropdown__item">Orders</a>
+                        <a href="#" class="account-dropdown__item">Profile</a>
+                        <a href="admin.html" class="account-dropdown__item">Admin Panel</a>
+                    </div>
+                </div>
+
+                <!-- Cart -->
+                <button class="header__action-btn" data-cart-toggle aria-label="Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span class="cart-count" data-count="0">0</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="header__mobile-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         CONTACTS PAGE CONTENT
+         ======================================== -->
+    <main class="contacts-page">
+        <div class="container">
+            <!-- Contacts Header -->
+            <header class="contacts-header fade-in">
+                <h1 class="contacts-header__title">Contact Us</h1>
+            </header>
+
+            <!-- Contacts Content -->
+            <div class="contacts-content">
+                <!-- Contact Form -->
+                <div class="contact-form fade-in">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label class="form-group__label" for="contact-name">Name</label>
+                            <input type="text" id="contact-name" class="form-group__input" placeholder="Your name" required>
+                            <p class="form-group__error" style="display: none;">Please enter your name</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-group__label" for="contact-email">Email</label>
+                            <input type="email" id="contact-email" class="form-group__input" placeholder="your@email.com" required>
+                            <p class="form-group__error" style="display: none;">Please enter a valid email</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-group__label" for="contact-phone">Phone (Optional)</label>
+                            <input type="tel" id="contact-phone" class="form-group__input" placeholder="+1 (555) 000-0000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-group__label" for="contact-country">Country *</label>
+                            <select id="contact-country" class="form-group__input" required>
+                                <option value="" disabled selected>Select your country</option>
+                                <option value="Afghanistan">Afghanistan</option>
+                                <option value="Albania">Albania</option>
+                                <option value="Algeria">Algeria</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="Armenia">Armenia</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Austria">Austria</option>
+                                <option value="Azerbaijan">Azerbaijan</option>
+                                <option value="Bahrain">Bahrain</option>
+                                <option value="Bangladesh">Bangladesh</option>
+                                <option value="Belarus">Belarus</option>
+                                <option value="Belgium">Belgium</option>
+                                <option value="Brazil">Brazil</option>
+                                <option value="Bulgaria">Bulgaria</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Chile">Chile</option>
+                                <option value="China">China</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Croatia">Croatia</option>
+                                <option value="Czech Republic">Czech Republic</option>
+                                <option value="Denmark">Denmark</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="Estonia">Estonia</option>
+                                <option value="Finland">Finland</option>
+                                <option value="France">France</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Greece">Greece</option>
+                                <option value="Hungary">Hungary</option>
+                                <option value="Iceland">Iceland</option>
+                                <option value="India">India</option>
+                                <option value="Indonesia">Indonesia</option>
+                                <option value="Iran">Iran</option>
+                                <option value="Iraq">Iraq</option>
+                                <option value="Ireland">Ireland</option>
+                                <option value="Israel">Israel</option>
+                                <option value="Italy">Italy</option>
+                                <option value="Japan">Japan</option>
+                                <option value="Jordan">Jordan</option>
+                                <option value="Kazakhstan">Kazakhstan</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Kuwait">Kuwait</option>
+                                <option value="Kyrgyzstan">Kyrgyzstan</option>
+                                <option value="Latvia">Latvia</option>
+                                <option value="Lebanon">Lebanon</option>
+                                <option value="Lithuania">Lithuania</option>
+                                <option value="Malaysia">Malaysia</option>
+                                <option value="Mexico">Mexico</option>
+                                <option value="Moldova">Moldova</option>
+                                <option value="Mongolia">Mongolia</option>
+                                <option value="Morocco">Morocco</option>
+                                <option value="Netherlands">Netherlands</option>
+                                <option value="New Zealand">New Zealand</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="Norway">Norway</option>
+                                <option value="Oman">Oman</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="Peru">Peru</option>
+                                <option value="Philippines">Philippines</option>
+                                <option value="Poland">Poland</option>
+                                <option value="Portugal">Portugal</option>
+                                <option value="Qatar">Qatar</option>
+                                <option value="Romania">Romania</option>
+                                <option value="Russia">Russia</option>
+                                <option value="Saudi Arabia">Saudi Arabia</option>
+                                <option value="Serbia">Serbia</option>
+                                <option value="Singapore">Singapore</option>
+                                <option value="Slovakia">Slovakia</option>
+                                <option value="Slovenia">Slovenia</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="South Korea">South Korea</option>
+                                <option value="Spain">Spain</option>
+                                <option value="Sweden">Sweden</option>
+                                <option value="Switzerland">Switzerland</option>
+                                <option value="Tajikistan">Tajikistan</option>
+                                <option value="Thailand">Thailand</option>
+                                <option value="Turkey">Turkey</option>
+                                <option value="Turkmenistan">Turkmenistan</option>
+                                <option value="UAE">UAE</option>
+                                <option value="Ukraine">Ukraine</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="United States">United States</option>
+                                <option value="Uzbekistan">Uzbekistan</option>
+                                <option value="Vietnam">Vietnam</option>
+                            </select>
+                            <p class="form-group__error" style="display: none;">Please select your country</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-group__label" for="contact-message">Message</label>
+                            <textarea id="contact-message" class="form-group__textarea" placeholder="How can we help you?" required></textarea>
+                            <p class="form-group__error" style="display: none;">Please enter your message</p>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+                    </form>
+
+                    <div class="form-success">
+                        <p>Thank you for your message!</p>
+                        <p style="margin-top: 0.5rem; color: var(--color-light-gray);">We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info fade-in">
+                    <h2 class="contact-info__title">Get in Touch</h2>
+
+                    <div class="contact-info__item">
+                        <p class="contact-info__label">Email</p>
+                        <p class="contact-info__value">
+                            <a href="mailto:hello@bysabr.com">hello@bysabr.com</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-info__item">
+                        <p class="contact-info__label">Phone</p>
+                        <p class="contact-info__value">
+                            <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-info__item">
+                        <p class="contact-info__label">Address</p>
+                        <p class="contact-info__value">
+                            123 Fashion Avenue<br>
+                            New York, NY 10001<br>
+                            United States
+                        </p>
+                    </div>
+
+                    <div class="contact-info__item">
+                        <p class="contact-info__label">Hours</p>
+                        <p class="contact-info__value">
+                            Mon - Fri: 9:00 AM - 6:00 PM EST<br>
+                            Sat - Sun: Closed
+                        </p>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="contact-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-73.98823892413091!3d40.74844047138558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b30eac9f%3A0xaca05ca48ab5ac2c!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1701234567890!5m2!1sen!2sus" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Store location map">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <!-- Social Links -->
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Logo -->
+                <div class="footer__logo">bysabr</div>
+
+                <!-- Links -->
+                <div class="footer__links">
+                    <a href="#" class="footer__link">Privacy Policy</a>
+                    <a href="#" class="footer__link">Terms of Service</a>
+                    <a href="#" class="footer__link">Shipping & Returns</a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="footer__copyright">© 2026 bysabr. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         CART SIDEBAR
+         ======================================== -->
+    <div class="cart-overlay"></div>
+    <aside class="cart-sidebar">
+        <div class="cart-sidebar__header">
+            <h3 class="cart-sidebar__title">Your Cart</h3>
+            <button class="cart-sidebar__close" aria-label="Close cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-sidebar__items">
+            <!-- Cart items will be rendered by JavaScript -->
+        </div>
+
+        <div class="cart-sidebar__promo">
+            <form class="promo-form" onsubmit="event.preventDefault(); applyPromoCode();">
+                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code">
+                <button type="button" id="promo-apply" class="promo-form__btn">Apply</button>
+            </form>
+            <p id="promo-message" class="promo-message"></p>
+        </div>
+
+        <div class="cart-sidebar__summary">
+            <div class="cart-summary__row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0</span>
+            </div>
+            <div class="cart-summary__row discount" style="display: none;">
+                <span>Discount</span>
+                <span id="cart-discount">-$0</span>
+            </div>
+            <div class="cart-summary__row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+            <div class="cart-summary__row total">
+                <span>Total</span>
+                <span id="cart-total">$0</span>
+            </div>
+        </div>
+
+        <div class="cart-sidebar__actions">
+            <button class="btn btn--primary btn--full">Checkout</button>
+            <span class="cart-sidebar__continue" onclick="closeCart()">Continue Shopping</span>
+        </div>
+    </aside>
+
+    <!-- ========================================
+         SEARCH MODAL
+         ======================================== -->
+    <div class="search-modal">
+        <button class="search-modal__close" aria-label="Close search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="search-modal__inner">
+            <form class="search-modal__form" onsubmit="event.preventDefault();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" class="search-modal__input" placeholder="Search products...">
+            </form>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Recent Searches</h4>
+                <div id="recent-searches" class="search-modal__recent-searches">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Recently Viewed</h4>
+                <div id="recent-views" class="search-modal__recent-views">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="search-modal__section">
+                <h4 class="search-modal__section-title">Search Results</h4>
+                <div id="search-results">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PRODUCT MODAL
+         ======================================== -->
+    <div class="modal-backdrop"></div>
+    <div id="product-modal" class="product-modal">
+        <button class="product-modal__close" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="product-modal__inner">
+            <div class="product-modal__gallery">
+                <img src="" alt="Product image" class="product-modal__main-image">
+                <div class="product-modal__thumbnails">
+                    <!-- Thumbnails rendered by JavaScript -->
+                </div>
+            </div>
+            <div class="product-modal__content">
+                <h2 class="product-modal__name">Product Name</h2>
+                <p class="product-modal__price">$0</p>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Color</p>
+                    <div class="color-swatches">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Size</p>
+                    <div class="size-options">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="product-modal__option">
+                    <p class="product-modal__option-label">Quantity</p>
+                    <div class="quantity-selector">
+                        <button class="quantity-selector__btn" onclick="updateQuantity(-1)">−</button>
+                        <span class="quantity-selector__value">1</span>
+                        <button class="quantity-selector__btn" onclick="updateQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="product-modal__actions">
+                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()">Add to Cart</button>
+                    <button class="btn btn--outline btn--full" onclick="buyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

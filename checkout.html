@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - bysabr">
+    <title>Checkout | bysabr</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+    <header class="header">
+        <div class="header__inner">
+            <!-- Logo -->
+            <div class="header__logo">
+                <a href="index.html">bysabr</a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="header__nav">
+                <a href="shop.html" class="header__nav-link">Shop</a>
+                <a href="contacts.html" class="header__nav-link">Contacts</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="header__actions">
+                <!-- Cart -->
+                <button class="header__action-btn" data-cart-toggle aria-label="Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span class="cart-count" data-count="0">0</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="header__mobile-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         CHECKOUT PAGE
+         ======================================== -->
+    <main class="checkout-page">
+        <div class="container">
+            <header class="checkout-header">
+                <h1 class="checkout-header__title">Checkout</h1>
+            </header>
+
+            <!-- Empty Cart Message -->
+            <div id="checkout-empty" style="display: none; text-align: center; padding: 4rem 0;">
+                <p style="font-size: 1.25rem; color: var(--color-gray); margin-bottom: 2rem;">Your cart is empty</p>
+                <a href="shop.html" class="btn btn--primary">Continue Shopping</a>
+            </div>
+
+            <!-- Checkout Form + Summary -->
+            <div id="checkout-content" class="checkout-content">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <!-- Contact Information -->
+                        <h3>Contact Information</h3>
+                        <div class="checkout-form-row">
+                            <div class="form-group">
+                                <label class="form-group__label" for="checkout-firstname">First Name *</label>
+                                <input type="text" id="checkout-firstname" class="form-group__input" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label" for="checkout-lastname">Last Name *</label>
+                                <input type="text" id="checkout-lastname" class="form-group__input" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-group__label" for="checkout-email">Email *</label>
+                            <input type="email" id="checkout-email" class="form-group__input" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-group__label" for="checkout-phone">Phone</label>
+                            <input type="tel" id="checkout-phone" class="form-group__input" placeholder="+1 (555) 000-0000">
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <h3>Shipping Address</h3>
+                        <div class="form-group">
+                            <label class="form-group__label" for="checkout-address">Address *</label>
+                            <input type="text" id="checkout-address" class="form-group__input" placeholder="123 Main Street" required>
+                        </div>
+                        <div class="checkout-form-row">
+                            <div class="form-group">
+                                <label class="form-group__label" for="checkout-city">City *</label>
+                                <input type="text" id="checkout-city" class="form-group__input" placeholder="New York" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label" for="checkout-zip">ZIP Code *</label>
+                                <input type="text" id="checkout-zip" class="form-group__input" placeholder="10001" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-group__label" for="checkout-country">Country *</label>
+                            <select id="checkout-country" class="form-group__input" required style="background-color: var(--glass-bg); color: var(--color-white); cursor: pointer; padding: var(--spacing-md); border-radius: var(--radius-md);">
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="IT">Italy</option>
+                                <option value="ES">Spain</option>
+                                <option value="AU">Australia</option>
+                                <option value="JP">Japan</option>
+                                <option value="KR">South Korea</option>
+                                <option value="AE">UAE</option>
+                                <option value="KZ">Kazakhstan</option>
+                                <option value="UZ">Uzbekistan</option>
+                                <option value="RU">Russia</option>
+                                <option value="TR">Turkey</option>
+                            </select>
+                        </div>
+
+                        <!-- Payment -->
+                        <h3>Payment Method</h3>
+                        <div class="form-group">
+                            <div class="payment-methods">
+                                <label class="payment-method selected" onclick="selectPaymentMethod(this)">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="payment-method__info">
+                                        <div class="payment-method__name">Credit / Debit Card</div>
+                                        <div class="payment-method__desc">Visa, Mastercard, Amex</div>
+                                    </div>
+                                    <div class="payment-method__icons">
+                                        <span class="payment-method__icon">VISA</span>
+                                        <span class="payment-method__icon">MC</span>
+                                        <span class="payment-method__icon">AMEX</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method" onclick="selectPaymentMethod(this)">
+                                    <input type="radio" name="payment" value="crypto">
+                                    <div class="payment-method__info">
+                                        <div class="payment-method__name">Cryptocurrency</div>
+                                        <div class="payment-method__desc">BTC, ETH, USDT, SOL</div>
+                                    </div>
+                                    <div class="payment-method__icons">
+                                        <span class="payment-method__icon">BTC</span>
+                                        <span class="payment-method__icon">ETH</span>
+                                        <span class="payment-method__icon">USDT</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method" onclick="selectPaymentMethod(this)">
+                                    <input type="radio" name="payment" value="cod">
+                                    <div class="payment-method__info">
+                                        <div class="payment-method__name">Cash on Delivery</div>
+                                        <div class="payment-method__desc">Pay when you receive</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Card Details (shown only when card is selected) -->
+                        <div id="card-details">
+                            <div class="form-group">
+                                <label class="form-group__label" for="checkout-card">Card Number</label>
+                                <input type="text" id="checkout-card" class="form-group__input" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="checkout-form-row">
+                                <div class="form-group">
+                                    <label class="form-group__label" for="checkout-expiry">Expiry Date</label>
+                                    <input type="text" id="checkout-expiry" class="form-group__input" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-group__label" for="checkout-cvv">CVV</label>
+                                    <input type="text" id="checkout-cvv" class="form-group__input" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Crypto Details (shown only when crypto is selected) -->
+                        <div id="crypto-details" class="crypto-details" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-group__label" for="crypto-currency">Select Cryptocurrency</label>
+                                <select id="crypto-currency" class="crypto-select" onchange="updateCryptoAddress()">
+                                    <option value="btc">Bitcoin (BTC)</option>
+                                    <option value="eth">Ethereum (ETH)</option>
+                                    <option value="usdt">Tether (USDT - TRC20)</option>
+                                    <option value="sol">Solana (SOL)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label">Send payment to this address</label>
+                                <div class="crypto-address">
+                                    <span id="crypto-wallet" class="crypto-address__text">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</span>
+                                    <button type="button" class="crypto-address__copy" onclick="copyCryptoAddress()">Copy</button>
+                                </div>
+                                <p class="crypto-notice">Send the exact total amount. Your order will be confirmed after 1 network confirmation. Payment must be received within 30 minutes.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label" for="crypto-txid">Transaction ID (optional)</label>
+                                <input type="text" id="crypto-txid" class="form-group__input" placeholder="Paste your transaction hash here">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-group__label" for="checkout-notes">Order Notes (Optional)</label>
+                            <textarea id="checkout-notes" class="form-group__textarea" placeholder="Special instructions for delivery..." rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full btn--lg" style="margin-top: 1rem;">
+                            Place Order
+                        </button>
+
+                        <p style="font-size: var(--font-size-xs); color: var(--color-gray); text-align: center; margin-top: 1rem; letter-spacing: 0.05em;">
+                            By placing your order, you agree to our Terms of Service and Privacy Policy.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    
+                    <div id="checkout-items" class="checkout-items">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div class="checkout-promo">
+                        <input type="text" id="checkout-promo-input" placeholder="Promo code">
+                        <button type="button" class="btn btn--outline btn--sm" id="checkout-promo-apply">Apply</button>
+                    </div>
+                    <p id="checkout-promo-msg" class="checkout-promo-msg"></p>
+
+                    <div id="checkout-totals" class="checkout-totals">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div id="checkout-success" class="checkout-success" style="display: none;">
+                <div class="checkout-success__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h2>Order Confirmed!</h2>
+                <p>Thank you for your purchase.</p>
+                <p id="checkout-order-id" style="font-size: var(--font-size-lg); color: var(--color-white); font-weight: 500;"></p>
+                <p style="color: var(--color-gray);">You will receive a confirmation email shortly.</p>
+                <a href="shop.html" class="btn btn--primary">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="footer__logo">bysabr</div>
+                <div class="footer__links">
+                    <a href="#" class="footer__link">Privacy Policy</a>
+                    <a href="#" class="footer__link">Terms of Service</a>
+                    <a href="#" class="footer__link">Shipping & Returns</a>
+                </div>
+                <p class="footer__copyright">&copy; 2026 bysabr. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // ========================================
+        // CHECKOUT PAGE LOGIC
+        // ========================================
+        let checkoutDiscount = 0;
+        let checkoutPromoCode = '';
+
+        function initCheckout() {
+            const checkoutCart = JSON.parse(localStorage.getItem('bysabr_cart')) || [];
+            
+            if (checkoutCart.length === 0) {
+                document.getElementById('checkout-content').style.display = 'none';
+                document.getElementById('checkout-empty').style.display = 'block';
+                return;
+            }
+
+            renderCheckoutItems(checkoutCart);
+            renderCheckoutTotals(checkoutCart);
+            initCheckoutForm();
+            initPaymentToggle();
+            initCheckoutPromo();
+
+            // Auto-fill user info if logged in
+            const currentUser = JSON.parse(localStorage.getItem('bysabr_current_user'));
+            if (currentUser) {
+                const nameParts = currentUser.name.split(' ');
+                const firstNameEl = document.getElementById('checkout-firstname');
+                const lastNameEl = document.getElementById('checkout-lastname');
+                const emailEl = document.getElementById('checkout-email');
+                if (firstNameEl && nameParts[0]) firstNameEl.value = nameParts[0];
+                if (lastNameEl && nameParts.length > 1) lastNameEl.value = nameParts.slice(1).join(' ');
+                if (emailEl) emailEl.value = currentUser.email;
+            }
+        }
+
+        function renderCheckoutItems(cartItems) {
+            const container = document.getElementById('checkout-items');
+            container.innerHTML = cartItems.map(item => `
+                <div class="checkout-item">
+                    <img src="${item.image}" alt="${item.name}" class="checkout-item__image"
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 75%22><rect fill=%22%231a1a1a%22 width=%2260%22 height=%2275%22/></svg>'">
+                    <div class="checkout-item__info">
+                        <p class="checkout-item__name">${item.name}</p>
+                        <p class="checkout-item__variant">${item.color} / ${item.size} × ${item.quantity}</p>
+                    </div>
+                    <span class="checkout-item__price">$${(item.price * item.quantity).toFixed(0)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderCheckoutTotals(cartItems) {
+            const container = document.getElementById('checkout-totals');
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 200 ? 0 : 15;
+            const discountAmount = subtotal * (checkoutDiscount / 100);
+            const total = subtotal - discountAmount + shipping;
+
+            container.innerHTML = `
+                <div class="checkout-totals__row">
+                    <span>Subtotal</span>
+                    <span>$${subtotal.toFixed(0)}</span>
+                </div>
+                ${checkoutDiscount > 0 ? `
+                    <div class="checkout-totals__row" style="color: var(--color-success);">
+                        <span>Discount (${checkoutPromoCode} -${checkoutDiscount}%)</span>
+                        <span>-$${discountAmount.toFixed(0)}</span>
+                    </div>
+                ` : ''}
+                <div class="checkout-totals__row">
+                    <span>Shipping</span>
+                    <span>${shipping === 0 ? 'Free' : '$' + shipping}</span>
+                </div>
+                <div class="checkout-totals__row total">
+                    <span>Total</span>
+                    <span>$${total.toFixed(0)}</span>
+                </div>
+            `;
+        }
+
+        function initPaymentToggle() {
+            const radios = document.querySelectorAll('input[name="payment"]');
+            const cardDetails = document.getElementById('card-details');
+            const cryptoDetails = document.getElementById('crypto-details');
+            
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    cardDetails.style.display = this.value === 'card' ? 'block' : 'none';
+                    cryptoDetails.style.display = this.value === 'crypto' ? 'block' : 'none';
+                });
+            });
+        }
+
+        function selectPaymentMethod(label) {
+            document.querySelectorAll('.payment-method').forEach(l => l.classList.remove('selected'));
+            label.classList.add('selected');
+        }
+
+        const cryptoWallets = {
+            btc: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+            eth: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+            usdt: 'TN2Y3cZeDLnGTgPKPBjpGhx1RTn4H1muvk',
+            sol: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU'
+        };
+
+        function updateCryptoAddress() {
+            const select = document.getElementById('crypto-currency');
+            const wallet = document.getElementById('crypto-wallet');
+            if (select && wallet) {
+                wallet.textContent = cryptoWallets[select.value] || cryptoWallets.btc;
+            }
+        }
+
+        function copyCryptoAddress() {
+            const wallet = document.getElementById('crypto-wallet');
+            if (wallet) {
+                navigator.clipboard.writeText(wallet.textContent).then(() => {
+                    const btn = document.querySelector('.crypto-address__copy');
+                    if (btn) {
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+                    }
+                });
+            }
+        }
+
+        function initCheckoutPromo() {
+            const applyBtn = document.getElementById('checkout-promo-apply');
+            const input = document.getElementById('checkout-promo-input');
+            const msg = document.getElementById('checkout-promo-msg');
+
+            applyBtn.addEventListener('click', function() {
+                const code = input.value.trim().toUpperCase();
+                if (!code) {
+                    msg.textContent = 'Please enter a promo code';
+                    msg.className = 'checkout-promo-msg error';
+                    return;
+                }
+
+                // Check promo codes from admin storage
+                const promoCodes = JSON.parse(localStorage.getItem('bysabr_promo_codes')) || [
+                    { code: 'SAVE10', discount: 10 },
+                    { code: 'WELCOME20', discount: 20 }
+                ];
+
+                const promo = promoCodes.find(p => p.code === code);
+                if (promo) {
+                    checkoutDiscount = promo.discount;
+                    checkoutPromoCode = promo.code;
+                    msg.textContent = `Code applied! ${promo.discount}% off`;
+                    msg.className = 'checkout-promo-msg success';
+                    input.disabled = true;
+                    applyBtn.disabled = true;
+                } else {
+                    msg.textContent = 'Invalid promo code';
+                    msg.className = 'checkout-promo-msg error';
+                }
+
+                const cartItems = JSON.parse(localStorage.getItem('bysabr_cart')) || [];
+                renderCheckoutTotals(cartItems);
+            });
+        }
+
+        function initCheckoutForm() {
+            const form = document.getElementById('checkout-form');
+            
+            // Card number formatting
+            const cardInput = document.getElementById('checkout-card');
+            if (cardInput) {
+                cardInput.addEventListener('input', function(e) {
+                    let val = this.value.replace(/\s/g, '').replace(/\D/g, '');
+                    val = val.match(/.{1,4}/g)?.join(' ') || val;
+                    this.value = val;
+                });
+            }
+
+            // Expiry date formatting
+            const expiryInput = document.getElementById('checkout-expiry');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function(e) {
+                    let val = this.value.replace(/\D/g, '');
+                    if (val.length >= 2) {
+                        val = val.substring(0, 2) + '/' + val.substring(2);
+                    }
+                    this.value = val;
+                });
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                processCheckout();
+            });
+        }
+
+        function processCheckout() {
+            const cartItems = JSON.parse(localStorage.getItem('bysabr_cart')) || [];
+            if (cartItems.length === 0) return;
+
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 200 ? 0 : 15;
+            const discountAmount = subtotal * (checkoutDiscount / 100);
+            const total = subtotal - discountAmount + shipping;
+
+            // Generate order
+            const orders = JSON.parse(localStorage.getItem('bysabr_orders')) || [];
+            const orderId = 1000 + orders.length + 1;
+
+            const customerName = document.getElementById('checkout-firstname').value + ' ' + document.getElementById('checkout-lastname').value;
+            const customerEmail = document.getElementById('checkout-email').value;
+            const customerPhone = document.getElementById('checkout-phone').value;
+
+            const order = {
+                id: orderId,
+                customer: {
+                    name: customerName,
+                    email: customerEmail,
+                    phone: customerPhone
+                },
+                shipping: {
+                    address: document.getElementById('checkout-address').value,
+                    city: document.getElementById('checkout-city').value,
+                    zip: document.getElementById('checkout-zip').value,
+                    country: document.getElementById('checkout-country').value
+                },
+                items: cartItems.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    color: item.color,
+                    size: item.size,
+                    quantity: item.quantity,
+                    image: item.image
+                })),
+                subtotal: subtotal,
+                discount: discountAmount,
+                promoCode: checkoutPromoCode,
+                shippingCost: shipping,
+                total: total,
+                payment: document.querySelector('input[name="payment"]:checked').value,
+                notes: document.getElementById('checkout-notes').value,
+                status: 'pending',
+                date: new Date().toISOString()
+            };
+
+            // Save order
+            orders.push(order);
+            localStorage.setItem('bysabr_orders', JSON.stringify(orders));
+
+            // Save/update customer
+            const customers = JSON.parse(localStorage.getItem('bysabr_customers')) || [];
+            const existingCustomer = customers.find(c => c.email === customerEmail);
+            if (existingCustomer) {
+                existingCustomer.orderCount = (existingCustomer.orderCount || 0) + 1;
+                existingCustomer.totalSpent = (existingCustomer.totalSpent || 0) + total;
+            } else {
+                customers.push({
+                    name: customerName,
+                    email: customerEmail,
+                    phone: customerPhone,
+                    orderCount: 1,
+                    totalSpent: total,
+                    registeredDate: new Date().toISOString()
+                });
+            }
+            localStorage.setItem('bysabr_customers', JSON.stringify(customers));
+
+            // Clear cart
+            localStorage.setItem('bysabr_cart', JSON.stringify([]));
+
+            // Show success
+            document.getElementById('checkout-content').style.display = 'none';
+            document.getElementById('checkout-success').style.display = 'block';
+            document.getElementById('checkout-order-id').textContent = `Order #${orderId}`;
+
+            // Update cart count in header
+            const cartCountEls = document.querySelectorAll('.cart-count');
+            cartCountEls.forEach(el => {
+                el.textContent = '0';
+                el.setAttribute('data-count', '0');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initCheckout);
+    </script>
+</body>
+</html>
