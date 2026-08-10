@@ -62,13 +62,14 @@
                     </svg>
                     Dashboard
                 </button>
-                <button class="admin-nav-item" data-section="products">
+                <button class="admin-nav-item" data-section="inventory">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-                        <line x1="3" y1="6" x2="21" y2="6"/>
-                        <path d="M16 10a4 4 0 01-8 0"/>
+                        <rect x="2" y="7" width="20" height="14" rx="2"/>
+                        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+                        <line x1="12" y1="12" x2="12" y2="17"/>
+                        <line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/>
                     </svg>
-                    Products
+                    Inventory
                 </button>
                 <button class="admin-nav-item" data-section="categories">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -115,7 +116,7 @@
                     Settings
                 </button>
             </nav>
-            
+
             <div class="admin-sidebar__footer">
                 <button id="admin-logout" class="admin-nav-item admin-nav-item--logout">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -151,128 +152,154 @@
                 </div>
             </header>
 
-            <!-- Dashboard Section -->
+            <!-- Dashboard Section (merged with Analytics) -->
             <section id="section-dashboard" class="admin-section active">
-                <div class="admin-stats">
-                    <div class="admin-stat-card">
-                        <div class="admin-stat-card__icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-                                <line x1="3" y1="6" x2="21" y2="6"/>
-                                <path d="M16 10a4 4 0 01-8 0"/>
-                            </svg>
-                        </div>
-                        <div class="admin-stat-card__info">
-                            <span class="admin-stat-card__value" id="stat-products">0</span>
-                            <span class="admin-stat-card__label">Total Products</span>
+
+                <!-- Compact stats strip -->
+                <div class="dash-stats-strip">
+                    <div class="dash-stat">
+                        <span class="dash-stat__val" id="stat-orders">0</span>
+                        <span class="dash-stat__label">Orders</span>
+                    </div>
+                    <div class="dash-stat dash-stat--accent">
+                        <span class="dash-stat__val" id="stat-revenue">$0</span>
+                        <span class="dash-stat__label">Total Revenue</span>
+                    </div>
+                    <div class="dash-stat dash-stat--green">
+                        <span class="dash-stat__val" id="stat-profit">—</span>
+                        <span class="dash-stat__label">Profit</span>
+                    </div>
+                    <div class="dash-stat dash-stat--accent">
+                        <span class="dash-stat__val" id="stat-daily-revenue">$0</span>
+                        <span class="dash-stat__label">Avg / Day</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat__val" id="stat-messages">0</span>
+                        <span class="dash-stat__label">Unread Messages</span>
+                    </div>
+                </div>
+
+                <!-- Row 3: Charts -->
+                <div class="admin-grid admin-grid--3" style="margin-bottom:1.25rem;">
+                    <div class="admin-card">
+                        <div class="admin-card__header"><h3>Revenue</h3></div>
+                        <div class="admin-card__body">
+                            <div class="crm-bar-chart" id="revenue-chart"></div>
                         </div>
                     </div>
-                    <div class="admin-stat-card">
-                        <div class="admin-stat-card__icon admin-stat-card__icon--blue">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                            </svg>
-                        </div>
-                        <div class="admin-stat-card__info">
-                            <span class="admin-stat-card__value" id="stat-orders">0</span>
-                            <span class="admin-stat-card__label">Total Orders</span>
+                    <div class="admin-card">
+                        <div class="admin-card__header"><h3>Orders</h3></div>
+                        <div class="admin-card__body">
+                            <div class="crm-bar-chart" id="orders-chart"></div>
                         </div>
                     </div>
-                    <div class="admin-stat-card">
-                        <div class="admin-stat-card__icon admin-stat-card__icon--green">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="1" x2="12" y2="23"/>
-                                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
-                            </svg>
-                        </div>
-                        <div class="admin-stat-card__info">
-                            <span class="admin-stat-card__value" id="stat-revenue">$0</span>
-                            <span class="admin-stat-card__label">Revenue</span>
-                        </div>
-                    </div>
-                    <div class="admin-stat-card">
-                        <div class="admin-stat-card__icon admin-stat-card__icon--purple">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-                                <circle cx="9" cy="7" r="4"/>
-                            </svg>
-                        </div>
-                        <div class="admin-stat-card__info">
-                            <span class="admin-stat-card__value" id="stat-customers">0</span>
-                            <span class="admin-stat-card__label">Customers</span>
-                        </div>
-                    </div>
-                    <div class="admin-stat-card">
-                        <div class="admin-stat-card__icon" style="background:rgba(201,169,89,0.1);color:var(--color-gold);">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                            </svg>
-                        </div>
-                        <div class="admin-stat-card__info">
-                            <span class="admin-stat-card__value" id="stat-messages">0</span>
-                            <span class="admin-stat-card__label">Unread Messages</span>
+                    <div class="admin-card">
+                        <div class="admin-card__header"><h3>Profit</h3></div>
+                        <div class="admin-card__body">
+                            <div class="crm-bar-chart" id="profit-chart"></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="admin-grid">
-                    <div class="admin-card">
-                        <div class="admin-card__header">
-                            <h3>Recent Orders</h3>
-                        </div>
-                        <div class="admin-card__body" id="dashboard-recent-orders">
-                            <p class="admin-empty">No orders yet</p>
-                        </div>
+                <!-- Row 4: Top products -->
+                <div class="admin-card" style="margin-bottom:1.25rem;">
+                    <div class="admin-card__header"><h3>Top Products</h3></div>
+                    <div class="admin-card__body" id="dashboard-top-products">
+                        <p class="admin-empty">No data yet</p>
                     </div>
-                    <div class="admin-card">
-                        <div class="admin-card__header">
-                            <h3>Top Products</h3>
-                        </div>
-                        <div class="admin-card__body" id="dashboard-top-products">
-                            <p class="admin-empty">No data available</p>
-                        </div>
+                </div>
+
+                <!-- Row 4: Orders by status -->
+                <div class="admin-card">
+                    <div class="admin-card__header">
+                        <h3>Orders</h3>
+                        <button class="btn btn--outline btn--sm" onclick="switchSection('orders')">View All</button>
+                    </div>
+                    <div class="admin-card__body" id="dashboard-recent-orders">
+                        <p class="admin-empty">No orders yet</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Products Section -->
-            <section id="section-products" class="admin-section">
-                <div class="admin-section__header">
-                    <h3>All Products</h3>
-                    <button class="btn btn--primary" id="add-product-btn">+ Add Product</button>
-                </div>
-                
-                <div class="admin-toolbar">
-                    <div class="admin-search">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="M21 21l-4.35-4.35"/>
-                        </svg>
-                        <input type="text" id="admin-product-search" placeholder="Search products...">
+            <!-- Inventory Section (unified: Products + Stock + Arrivals) -->
+            <section id="section-inventory" class="admin-section">
+                <!-- Header with tabs + dynamic action button -->
+                <div class="inv-header">
+                    <div class="inv-tabs-bar">
+                        <button class="inv-tab active" data-inv-tab="stock">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                            Products
+                        </button>
+                        <button class="inv-tab" data-inv-tab="arrivals">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 5v14"/><path d="M5 12l7 7 7-7"/></svg>
+                            Arrivals
+                        </button>
+                        <button class="inv-tab" data-inv-tab="revision">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                            Revision
+                        </button>
                     </div>
-                    <select id="admin-category-filter" class="admin-select">
-                        <option value="all">All Categories</option>
-                    </select>
+                    <div id="inv-actions" style="display:flex;gap:0.5rem;">
+                        <!-- Injected by JS per tab -->
+                    </div>
                 </div>
 
-                <div class="admin-table-wrapper">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Image</th>
-                                <th>Name</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="products-table-body">
-                            <!-- Rendered by JavaScript -->
-                        </tbody>
-                    </table>
+                <!-- Summary strip (stock tab only) -->
+                <div class="admin-products-summary" id="products-summary" style="display:none;">
+                    <div class="admin-products-summary__item">
+                        <span class="admin-products-summary__val" id="ps-count">0</span>
+                        <span class="admin-products-summary__label">Products</span>
+                    </div>
+                    <div class="admin-products-summary__item">
+                        <span class="admin-products-summary__val" id="ps-stock">0</span>
+                        <span class="admin-products-summary__label">Quantity</span>
+                    </div>
+                    <div class="admin-products-summary__item">
+                        <span class="admin-products-summary__val" id="ps-cost">—</span>
+                        <span class="admin-products-summary__label">Сумма закупки</span>
+                    </div>
+                    <div class="admin-products-summary__item">
+                        <span class="admin-products-summary__val" id="ps-profit">—</span>
+                        <span class="admin-products-summary__label">Сумма продажи</span>
+                    </div>
                 </div>
+
+                <!-- Products / Stock tab -->
+                <div id="inv-stock" class="inv-tab-content active">
+                    <div class="admin-toolbar">
+                        <div class="admin-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <input type="text" id="admin-product-search" placeholder="Search by name or SKU...">
+                        </div>
+                        <select id="admin-category-filter" class="admin-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <select id="inv-stock-filter" class="admin-select">
+                            <option value="all">All Stock</option>
+                            <option value="out">Out of Stock</option>
+                            <option value="low">Low (≤3)</option>
+                            <option value="in">In Stock</option>
+                        </select>
+                    </div>
+
+                    <div id="inv-category-groups"></div>
+                </div>
+
+                <!-- Arrivals tab -->
+                <div id="inv-arrivals" class="inv-tab-content" style="display:none;">
+                    <div id="arrivals-list"></div>
+                </div>
+
+                <!-- Revision tab -->
+                <div id="inv-revision" class="inv-tab-content" style="display:none;">
+                    <div id="revision-list"></div>
+                    <div id="revision-history"></div>
+                </div>
+            </section>
+
+            <!-- Hidden products section stub (keeps JS compatibility) -->
+            <section id="section-products" style="display:none!important;">
+                <tbody id="products-table-body"></tbody>
             </section>
 
             <!-- Categories Section -->
@@ -329,23 +356,64 @@
             <section id="section-customers" class="admin-section">
                 <div class="admin-section__header">
                     <h3>Customers</h3>
+                    <div style="display:flex;gap:0.5rem;align-items:center;">
+                        <div class="inv-tabs">
+                            <button class="inv-tab active" onclick="switchCustomerTab('ordered', this)">Ordered</button>
+                            <button class="inv-tab" onclick="switchCustomerTab('registered', this)">Registered</button>
+                        </div>
+                        <button class="btn btn--primary" id="add-customer-btn">+ Add Customer</button>
+                    </div>
                 </div>
 
-                <div class="admin-table-wrapper">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Orders</th>
-                                <th>Total Spent</th>
-                                <th>Registered</th>
-                            </tr>
-                        </thead>
-                        <tbody id="customers-table-body">
-                            <!-- Rendered by JavaScript -->
-                        </tbody>
-                    </table>
+                <!-- Ordered customers tab -->
+                <div id="cust-ordered" class="inv-tab-content active">
+                    <div class="admin-toolbar">
+                        <div class="admin-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <input type="text" id="crm-customer-search" placeholder="Search customers...">
+                        </div>
+                        <select id="crm-segment-filter" class="admin-select">
+                            <option value="all">All Segments</option>
+                            <option value="vip">VIP</option>
+                            <option value="loyal">Loyal</option>
+                            <option value="regular">Regular</option>
+                            <option value="new">New</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Segment</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Last Order</th>
+                                    <th>Tags</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Registered users tab -->
+                <div id="cust-registered" class="inv-tab-content" style="display:none;">
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Registered</th>
+                                    <th>Has Orders</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registered-users-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
@@ -460,7 +528,155 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Pipeline Section -->
+            <section id="section-pipeline" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Sales Pipeline</h3>
+                    <button class="btn btn--primary" id="add-lead-btn">+ Add Lead</button>
+                </div>
+                <div class="crm-pipeline" id="pipeline-board">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section id="section-newsletter" class="admin-section">
+                <div class="admin-section__header">
+                    <h3>Newsletter Subscribers</h3>
+                    <div style="display:flex;gap:0.5rem;">
+                        <button class="btn btn--outline" id="export-subs-btn">Export CSV</button>
+                        <button class="btn btn--outline admin-btn--danger" id="clear-unsubs-btn">Remove Unsubscribed</button>
+                    </div>
+                </div>
+                <div class="admin-toolbar">
+                    <div class="admin-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input type="text" id="crm-subs-search" placeholder="Search subscribers...">
+                    </div>
+                    <select id="crm-pref-filter" class="admin-select">
+                        <option value="all">All Preferences</option>
+                        <option value="womenswear">Womenswear</option>
+                        <option value="menswear">Menswear</option>
+                        <option value="both">Both</option>
+                    </select>
+                    <select id="crm-subs-status-filter" class="admin-select">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="unsubscribed">Unsubscribed</option>
+                    </select>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Preference</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subs-table-body">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+
         </main>
+    </div>
+
+    <!-- ========================================
+         CUSTOMER PROFILE PANEL
+         ======================================== -->
+    <div class="crm-profile-overlay" id="profile-overlay"></div>
+    <aside class="crm-profile-panel" id="profile-panel">
+        <div class="crm-profile-panel__header">
+            <h3 id="profile-panel-name">Customer Profile</h3>
+            <button class="crm-profile-panel__close" id="close-profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="crm-profile-panel__body" id="profile-body"></div>
+    </aside>
+
+    <!-- ========================================
+         ADD CUSTOMER MODAL
+         ======================================== -->
+    <div id="add-customer-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content admin-modal__content--sm">
+            <div class="admin-modal__header">
+                <h3>Add Customer</h3>
+                <button class="admin-modal__close" onclick="closeAddCustomerModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="add-customer-form" class="admin-modal__body">
+                <div class="admin-form-group"><label>Name *</label><input type="text" id="ac-name" required placeholder="John Doe"></div>
+                <div class="admin-form-group"><label>Email *</label><input type="email" id="ac-email" required placeholder="john@email.com"></div>
+                <div class="admin-form-group"><label>Phone</label><input type="tel" id="ac-phone" placeholder="+992 000 000 000"></div>
+                <div class="admin-form-group"><label>Country</label><input type="text" id="ac-country" placeholder="United States"></div>
+                <div class="admin-modal__footer">
+                    <button type="button" class="btn btn--outline" onclick="closeAddCustomerModal()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         LEAD FORM MODAL
+         ======================================== -->
+    <div id="add-lead-modal" class="admin-modal">
+        <div class="admin-modal__backdrop"></div>
+        <div class="admin-modal__content admin-modal__content--sm">
+            <div class="admin-modal__header">
+                <h3 id="lead-modal-title">Add Lead</h3>
+                <button class="admin-modal__close" onclick="closeLeadModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="add-lead-form" class="admin-modal__body">
+                <input type="hidden" id="lead-edit-id">
+                <div class="admin-form-row">
+                    <div class="admin-form-group"><label>Name *</label><input type="text" id="lead-name" required placeholder="Jane Smith"></div>
+                    <div class="admin-form-group"><label>Email *</label><input type="email" id="lead-email" required placeholder="jane@email.com"></div>
+                </div>
+                <div class="admin-form-row">
+                    <div class="admin-form-group"><label>Phone</label><input type="tel" id="lead-phone" placeholder="+992 000 000 000"></div>
+                    <div class="admin-form-group">
+                        <label>Source</label>
+                        <select id="lead-source" class="admin-select" style="width:100%;padding:0.75rem;">
+                            <option value="contact_form">Contact Form</option>
+                            <option value="newsletter">Newsletter</option>
+                            <option value="social">Social Media</option>
+                            <option value="referral">Referral</option>
+                            <option value="manual">Manual Entry</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label>Stage</label>
+                    <select id="lead-stage" class="admin-select" style="width:100%;padding:0.75rem;">
+                        <option value="new">New Lead</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="interested">Interested</option>
+                        <option value="negotiating">Negotiating</option>
+                        <option value="converted">Converted</option>
+                        <option value="lost">Lost</option>
+                    </select>
+                </div>
+                <div class="admin-form-group"><label>Notes</label><textarea id="lead-notes" rows="3" placeholder="Notes about this lead..."></textarea></div>
+                <div class="admin-modal__footer">
+                    <button type="button" class="btn btn--outline" onclick="closeLeadModal()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Save Lead</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- ========================================
@@ -482,23 +698,38 @@
                 <input type="hidden" id="product-edit-id">
                 
                 <div class="admin-form-row">
-                    <div class="admin-form-group">
+                    <div class="admin-form-group" style="flex:2">
                         <label for="product-form-name">Product Name *</label>
                         <input type="text" id="product-form-name" required placeholder="e.g. Classic Black Watch">
                     </div>
                     <div class="admin-form-group">
+                        <label for="product-form-sku">SKU / Article</label>
+                        <input type="text" id="product-form-sku" placeholder="Auto-generated">
+                    </div>
+                    <div class="admin-form-group" style="flex:2">
                         <label for="product-form-category">Category *</label>
                         <select id="product-form-category" required class="admin-select">
                             <option value="">Select category...</option>
-                            <!-- Populated dynamically from categories -->
                         </select>
                     </div>
                 </div>
 
                 <div class="admin-form-row">
                     <div class="admin-form-group">
-                        <label for="product-form-price">Price ($) *</label>
+                        <label for="product-form-price">Sale Price ($) *</label>
                         <input type="number" id="product-form-price" required min="0" step="0.01" placeholder="299">
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="product-form-cost">Purchase Cost ($)</label>
+                        <input type="number" id="product-form-cost" min="0" step="0.01" placeholder="150">
+                    </div>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label for="product-form-quantity">Stock Quantity</label>
+                        <input type="number" id="product-form-quantity" min="0" step="1" placeholder="0 = unlimited">
+                        <small class="admin-form-hint">Leave blank or 0 to accept orders with no stock limit</small>
                     </div>
                     <div class="admin-form-group">
                         <label for="product-form-new">Status</label>
@@ -548,9 +779,10 @@
                             <!-- Rendered by JS -->
                         </div>
                         <div class="admin-sizes-quick">
-                            <button type="button" class="admin-size-preset" onclick="setSizePreset('clothing')">Clothing Sizes</button>
-                            <button type="button" class="admin-size-preset" onclick="setSizePreset('onesize')">One Size</button>
-                            <button type="button" class="admin-size-preset" onclick="setSizePreset('shoes')">Shoe Sizes</button>
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('clothing')">+ Clothing (XS–XL)</button>
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('onesize')">+ One Size</button>
+                            <button type="button" class="admin-size-preset" onclick="setSizePreset('shoes')">+ Shoes (38–45)</button>
+                            <button type="button" class="admin-size-preset" onclick="addSizeField()">+ Custom</button>
                         </div>
                     </div>
                 </div>
@@ -650,6 +882,52 @@
                     <button type="submit" class="btn btn--primary" id="category-form-submit">Add Category</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Arrival Modal -->
+    <div id="arrival-modal" class="admin-modal">
+        <div class="admin-modal__backdrop" onclick="closeArrivalModal()"></div>
+        <div class="admin-modal__content" style="max-width:640px;">
+            <div class="admin-modal__header">
+                <h3>New Arrival (Приход)</h3>
+                <button class="admin-modal__close" onclick="closeArrivalModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="admin-modal__body">
+                <div class="admin-form-group">
+                    <label>Date</label>
+                    <input type="date" id="arrival-date" class="admin-input">
+                </div>
+                <div class="admin-form-group">
+                    <label>Note (optional)</label>
+                    <input type="text" id="arrival-note" class="admin-input" placeholder="Supplier name, invoice #, etc.">
+                </div>
+
+                <div class="arrival-product-search">
+                    <label>Add Product</label>
+                    <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">
+                        <div class="admin-search" style="flex:1;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <input type="text" id="arrival-product-search" placeholder="Search by name or SKU..." oninput="searchArrivalProducts(this.value)">
+                        </div>
+                        <button class="btn btn--outline btn--sm" onclick="openProductForm(); closeArrivalModal();">+ New Product</button>
+                    </div>
+                    <div id="arrival-product-results" class="arrival-search-results"></div>
+                </div>
+
+                <div id="arrival-items-list" style="margin-top:1rem;"></div>
+
+                <div class="arrival-total-row" id="arrival-total-row" style="display:none;">
+                    <span>Total Cost:</span>
+                    <strong id="arrival-total-val">$0</strong>
+                </div>
+            </div>
+            <div class="admin-modal__footer">
+                <button class="btn btn--outline" onclick="closeArrivalModal()">Cancel</button>
+                <button class="btn btn--primary" onclick="saveArrival()">Save Arrival</button>
+            </div>
         </div>
     </div>
 

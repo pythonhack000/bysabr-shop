@@ -27,8 +27,8 @@
 
             <!-- Navigation -->
             <nav class="header__nav">
-                <a href="shop.html" class="header__nav-link">Shop</a>
-                <a href="contacts.html" class="header__nav-link">Contacts</a>
+                <a href="shop.html" class="header__nav-link" data-i18n="nav.shop">Shop</a>
+                <a href="contacts.html" class="header__nav-link" data-i18n="nav.contacts">Contacts</a>
             </nav>
 
             <!-- Actions -->
@@ -54,7 +54,6 @@
                         <a href="#" class="account-dropdown__item">Sign In</a>
                         <a href="#" class="account-dropdown__item">Orders</a>
                         <a href="#" class="account-dropdown__item">Profile</a>
-                        <a href="admin.html" class="account-dropdown__item">Admin Panel</a>
                     </div>
                 </div>
 
@@ -85,10 +84,10 @@
         <div class="hero__background"></div>
         <div class="hero__overlay"></div>
         <div class="hero__content">
-            <h1 class="hero__title">New Arrivals</h1>
-            <p class="hero__subtitle">Discover our latest collection</p>
+            <h1 class="hero__title" data-i18n="hero.title">New Arrivals</h1>
+            <p class="hero__subtitle" data-i18n="hero.subtitle">Discover our latest collection</p>
             <div class="hero__cta">
-                <a href="shop.html" class="btn btn--primary btn--lg">Shop Now</a>
+                <a href="shop.html" class="btn btn--primary btn--lg" data-i18n="hero.cta">Shop Now</a>
             </div>
         </div>
     </section>
@@ -99,8 +98,8 @@
     <section class="section">
         <div class="container">
             <header class="section__header fade-in">
-                <h2 class="section__title">Featured</h2>
-                <p class="section__subtitle">Our latest pieces for the season</p>
+                <h2 class="section__title" data-i18n="featured.title">Featured</h2>
+                <p class="section__subtitle" data-i18n="featured.subtitle">Our latest pieces for the season</p>
             </header>
             
             <div id="products-grid" class="products-grid fade-in">
@@ -108,7 +107,7 @@
             </div>
 
             <div style="text-align: center; margin-top: var(--spacing-3xl);" class="fade-in">
-                <a href="shop.html" class="btn btn--outline">View All</a>
+                <a href="shop.html" class="btn btn--outline" data-i18n="featured.viewall">View All</a>
             </div>
         </div>
     </section>
@@ -119,28 +118,28 @@
     <section class="newsletter">
         <div class="container">
             <div class="newsletter__inner fade-in">
-                <h2 class="newsletter__title">Join The Club</h2>
-                <p class="newsletter__subtitle">Subscribe to get special offers, free giveaways, and exclusive deals.</p>
-                
+                <h2 class="newsletter__title" data-i18n="newsletter.title">Join The Club</h2>
+                <p class="newsletter__subtitle" data-i18n="newsletter.subtitle">Subscribe to get special offers, free giveaways, and exclusive deals.</p>
+
                 <form id="newsletter-form" class="newsletter__form">
                     <div class="newsletter__input-group">
-                        <input type="email" id="newsletter-email" class="newsletter__input" placeholder="Your email address" required>
-                        <button type="button" id="newsletter-continue" class="btn btn--primary">Continue</button>
+                        <input type="email" id="newsletter-email" class="newsletter__input" placeholder="Your email address" data-i18n-ph="newsletter.email.ph" required>
+                        <button type="button" id="newsletter-continue" class="btn btn--primary" data-i18n="newsletter.continue">Continue</button>
                     </div>
 
                     <div class="newsletter__expanded">
-                        <input type="text" class="newsletter__input" placeholder="Your name">
+                        <input type="text" class="newsletter__input" placeholder="Your name" data-i18n-ph="newsletter.name.ph">
                         <select class="newsletter__input" style="background-color: var(--color-dark); color: var(--color-white); cursor: pointer;">
-                            <option value="">Select your preference</option>
-                            <option value="womenswear">Womenswear</option>
-                            <option value="menswear">Menswear</option>
-                            <option value="both">Both</option>
+                            <option value="" data-i18n="newsletter.preference">Select your preference</option>
+                            <option value="womenswear" data-i18n="newsletter.womenswear">Womenswear</option>
+                            <option value="menswear" data-i18n="newsletter.menswear">Menswear</option>
+                            <option value="both" data-i18n="newsletter.both">Both</option>
                         </select>
-                        <button type="submit" class="btn btn--primary btn--full">Subscribe</button>
+                        <button type="submit" class="btn btn--primary btn--full" data-i18n="newsletter.subscribe">Subscribe</button>
                     </div>
                 </form>
 
-                <p class="newsletter__success">
+                <p class="newsletter__success" data-i18n="newsletter.success">
                     Thank you for subscribing! Check your inbox for a welcome gift.
                 </p>
             </div>
@@ -155,27 +154,22 @@
             <div class="footer__inner">
                 <!-- Social Links -->
                 <div class="footer__social">
-                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                    <a href="https://www.instagram.com/ft.bysabr?igsh=MXFiemdocWk0aWlnbA==" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
                         </svg>
                     </a>
-                    <a href="#" class="footer__social-link" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="footer__social-link" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="footer__social-link" aria-label="TikTok">
+                    <a href="https://www.tiktok.com/@ft.bysabr?_r=1&_t=ZS-98NkTUgXfHs" class="footer__social-link" aria-label="TikTok" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+                        </svg>
+                    </a>
+                    <a href="https://t.me/sabr_sf0" class="footer__social-link" aria-label="Telegram" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
                         </svg>
                     </a>
                 </div>
@@ -185,13 +179,13 @@
 
                 <!-- Links -->
                 <div class="footer__links">
-                    <a href="#" class="footer__link">Privacy Policy</a>
-                    <a href="#" class="footer__link">Terms of Service</a>
-                    <a href="#" class="footer__link">Shipping & Returns</a>
+                    <a href="#" class="footer__link" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" class="footer__link" data-i18n="footer.terms">Terms of Service</a>
+                    <a href="#" class="footer__link" data-i18n="footer.shipping">Shipping &amp; Returns</a>
                 </div>
 
                 <!-- Copyright -->
-                <p class="footer__copyright">© 2026 bysabr. All rights reserved.</p>
+                <p class="footer__copyright" data-i18n="footer.copy">© 2026 bysabr. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -202,7 +196,7 @@
     <div class="cart-overlay"></div>
     <aside class="cart-sidebar">
         <div class="cart-sidebar__header">
-            <h3 class="cart-sidebar__title">Your Cart</h3>
+            <h3 class="cart-sidebar__title" data-i18n="cart.title">Your Cart</h3>
             <button class="cart-sidebar__close" aria-label="Close cart">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"/>
@@ -216,41 +210,41 @@
         </div>
 
         <div class="cart-sidebar__promo">
-            <button class="promo-toggle" onclick="togglePromoForm()">Add promo code</button>
+            <button class="promo-toggle" onclick="togglePromoForm()" data-i18n="cart.promo">Add promo code</button>
             <form class="promo-form" style="display: none;" onsubmit="event.preventDefault(); applyPromoCode();">
-                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code">
-                <button type="submit" class="promo-form__btn">Apply</button>
+                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code" data-i18n-ph="cart.promo.ph">
+                <button type="submit" class="promo-form__btn" data-i18n="cart.promo.apply">Apply</button>
             </form>
             <p id="promo-message" class="promo-message"></p>
         </div>
 
         <div class="cart-sidebar__summary">
             <div class="cart-summary__row">
-                <span>Subtotal</span>
+                <span data-i18n="cart.subtotal">Subtotal</span>
                 <span id="cart-subtotal">$0</span>
             </div>
             <div class="cart-summary__row discount" style="display: none;">
-                <span>Discount</span>
+                <span data-i18n="cart.discount">Discount</span>
                 <span id="cart-discount">-$0</span>
             </div>
             <div class="cart-summary__row">
-                <span>Shipping</span>
-                <span>Calculated at checkout</span>
+                <span data-i18n="cart.shipping">Shipping</span>
+                <span data-i18n="cart.shipping.calc">Calculated at checkout</span>
             </div>
             <div class="cart-summary__row total">
-                <span>Total</span>
+                <span data-i18n="cart.total">Total</span>
                 <span id="cart-total">$0</span>
             </div>
         </div>
 
         <div class="cart-sidebar__actions">
-            <button class="btn btn--primary btn--full">Checkout</button>
-            <span class="cart-sidebar__continue" onclick="closeCart()">Continue Shopping</span>
+            <button class="btn btn--primary btn--full" data-i18n="cart.checkout">Checkout</button>
+            <span class="cart-sidebar__continue" onclick="closeCart()" data-i18n="cart.continue">Continue Shopping</span>
         </div>
     </aside>
 
     <!-- ========================================
-         SEARCH MODAL
+         SEARCH MOD
          ======================================== -->
     <div class="search-modal">
         <button class="search-modal__close" aria-label="Close search">
@@ -265,25 +259,25 @@
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" class="search-modal__input" placeholder="Search products...">
+                <input type="text" class="search-modal__input" placeholder="Search products..." data-i18n-ph="search.ph">
             </form>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Recent Searches</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.recent">Recent Searches</h4>
                 <div id="recent-searches" class="search-modal__recent-searches">
                     <!-- Rendered by JavaScript -->
                 </div>
             </div>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Recently Viewed</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.viewed">Recently Viewed</h4>
                 <div id="recent-views" class="search-modal__recent-views">
                     <!-- Rendered by JavaScript -->
                 </div>
             </div>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Search Results</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.results">Search Results</h4>
                 <div id="search-results">
                     <!-- Rendered by JavaScript -->
                 </div>
@@ -314,21 +308,21 @@
                 <p class="product-modal__price">$0</p>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Color</p>
+                    <p class="product-modal__option-label" data-i18n="product.color">Color</p>
                     <div class="color-swatches">
                         <!-- Rendered by JavaScript -->
                     </div>
                 </div>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Size</p>
+                    <p class="product-modal__option-label" data-i18n="product.size">Size</p>
                     <div class="size-options">
                         <!-- Rendered by JavaScript -->
                     </div>
                 </div>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Quantity</p>
+                    <p class="product-modal__option-label" data-i18n="product.quantity">Quantity</p>
                     <div class="quantity-selector">
                         <button class="quantity-selector__btn" onclick="updateQuantity(-1)">−</button>
                         <span class="quantity-selector__value">1</span>
@@ -337,14 +331,15 @@
                 </div>
 
                 <div class="product-modal__actions">
-                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()">Add to Cart</button>
-                    <button class="btn btn--outline btn--full" onclick="buyNow()">Buy Now</button>
+                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()" data-i18n="product.add">Add to Cart</button>
+                    <button class="btn btn--outline btn--full" onclick="buyNow()" data-i18n="product.buy">Buy Now</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Scripts -->
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

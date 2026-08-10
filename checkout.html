@@ -28,8 +28,8 @@
 
             <!-- Navigation -->
             <nav class="header__nav">
-                <a href="shop.html" class="header__nav-link">Shop</a>
-                <a href="contacts.html" class="header__nav-link">Contacts</a>
+                <a href="shop.html" class="header__nav-link" data-i18n="nav.shop">Shop</a>
+                <a href="contacts.html" class="header__nav-link" data-i18n="nav.contacts">Contacts</a>
             </nav>
 
             <!-- Actions -->
@@ -60,7 +60,7 @@
     <main class="checkout-page">
         <div class="container">
             <header class="checkout-header">
-                <h1 class="checkout-header__title">Checkout</h1>
+                <h1 class="checkout-header__title" data-i18n="checkout.title">Checkout</h1>
             </header>
 
             <!-- Empty Cart Message -->
@@ -75,46 +75,46 @@
                 <div class="checkout-form">
                     <form id="checkout-form">
                         <!-- Contact Information -->
-                        <h3>Contact Information</h3>
+                        <h3 data-i18n="checkout.contact">Contact Information</h3>
                         <div class="checkout-form-row">
                             <div class="form-group">
-                                <label class="form-group__label" for="checkout-firstname">First Name *</label>
+                                <label class="form-group__label" for="checkout-firstname" data-i18n="checkout.firstname">First Name *</label>
                                 <input type="text" id="checkout-firstname" class="form-group__input" placeholder="John" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-group__label" for="checkout-lastname">Last Name *</label>
+                                <label class="form-group__label" for="checkout-lastname" data-i18n="checkout.lastname">Last Name *</label>
                                 <input type="text" id="checkout-lastname" class="form-group__input" placeholder="Doe" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-group__label" for="checkout-email">Email *</label>
+                            <label class="form-group__label" for="checkout-email" data-i18n="checkout.email">Email *</label>
                             <input type="email" id="checkout-email" class="form-group__input" placeholder="john@example.com" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-group__label" for="checkout-phone">Phone</label>
-                            <input type="tel" id="checkout-phone" class="form-group__input" placeholder="+1 (555) 000-0000">
+                            <label class="form-group__label" for="checkout-phone" data-i18n="checkout.phone">Phone</label>
+                            <input type="tel" id="checkout-phone" class="form-group__input" placeholder="+992 000 000 000">
                         </div>
 
                         <!-- Shipping Address -->
-                        <h3>Shipping Address</h3>
+                        <h3 data-i18n="checkout.shipping">Shipping Address</h3>
                         <div class="form-group">
-                            <label class="form-group__label" for="checkout-address">Address *</label>
+                            <label class="form-group__label" for="checkout-address" data-i18n="checkout.address">Address *</label>
                             <input type="text" id="checkout-address" class="form-group__input" placeholder="123 Main Street" required>
                         </div>
                         <div class="checkout-form-row">
                             <div class="form-group">
-                                <label class="form-group__label" for="checkout-city">City *</label>
+                                <label class="form-group__label" for="checkout-city" data-i18n="checkout.city">City *</label>
                                 <input type="text" id="checkout-city" class="form-group__input" placeholder="New York" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-group__label" for="checkout-zip">ZIP Code *</label>
+                                <label class="form-group__label" for="checkout-zip" data-i18n="checkout.zip">ZIP Code *</label>
                                 <input type="text" id="checkout-zip" class="form-group__input" placeholder="10001" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-group__label" for="checkout-country">Country *</label>
+                            <label class="form-group__label" for="checkout-country" data-i18n="checkout.country">Country *</label>
                             <select id="checkout-country" class="form-group__input" required style="background-color: var(--glass-bg); color: var(--color-white); cursor: pointer; padding: var(--spacing-md); border-radius: var(--radius-md);">
-                                <option value="">Select Country</option>
+                                <option value="" data-i18n="checkout.select.country">Select Country</option>
                                 <option value="US">United States</option>
                                 <option value="CA">Canada</option>
                                 <option value="GB">United Kingdom</option>
@@ -134,14 +134,14 @@
                         </div>
 
                         <!-- Payment -->
-                        <h3>Payment Method</h3>
+                        <h3 data-i18n="checkout.payment">Payment Method</h3>
                         <div class="form-group">
                             <div class="payment-methods">
                                 <label class="payment-method selected" onclick="selectPaymentMethod(this)">
                                     <input type="radio" name="payment" value="card" checked>
                                     <div class="payment-method__info">
-                                        <div class="payment-method__name">Credit / Debit Card</div>
-                                        <div class="payment-method__desc">Visa, Mastercard, Amex</div>
+                                        <div class="payment-method__name" data-i18n="checkout.card.name">Credit / Debit Card</div>
+                                        <div class="payment-method__desc" data-i18n="checkout.card.desc">Visa, Mastercard, Amex</div>
                                     </div>
                                     <div class="payment-method__icons">
                                         <span class="payment-method__icon">VISA</span>
@@ -152,8 +152,8 @@
                                 <label class="payment-method" onclick="selectPaymentMethod(this)">
                                     <input type="radio" name="payment" value="crypto">
                                     <div class="payment-method__info">
-                                        <div class="payment-method__name">Cryptocurrency</div>
-                                        <div class="payment-method__desc">BTC, ETH, USDT, SOL</div>
+                                        <div class="payment-method__name" data-i18n="checkout.crypto.name">Cryptocurrency</div>
+                                        <div class="payment-method__desc" data-i18n="checkout.crypto.desc">BTC, ETH, USDT, SOL</div>
                                     </div>
                                     <div class="payment-method__icons">
                                         <span class="payment-method__icon">BTC</span>
@@ -164,8 +164,8 @@
                                 <label class="payment-method" onclick="selectPaymentMethod(this)">
                                     <input type="radio" name="payment" value="cod">
                                     <div class="payment-method__info">
-                                        <div class="payment-method__name">Cash on Delivery</div>
-                                        <div class="payment-method__desc">Pay when you receive</div>
+                                        <div class="payment-method__name" data-i18n="checkout.cod.name">Cash on Delivery</div>
+                                        <div class="payment-method__desc" data-i18n="checkout.cod.desc">Pay when you receive</div>
                                     </div>
                                 </label>
                             </div>
@@ -174,16 +174,16 @@
                         <!-- Card Details (shown only when card is selected) -->
                         <div id="card-details">
                             <div class="form-group">
-                                <label class="form-group__label" for="checkout-card">Card Number</label>
+                                <label class="form-group__label" for="checkout-card" data-i18n="checkout.card">Card Number</label>
                                 <input type="text" id="checkout-card" class="form-group__input" placeholder="1234 5678 9012 3456" maxlength="19">
                             </div>
                             <div class="checkout-form-row">
                                 <div class="form-group">
-                                    <label class="form-group__label" for="checkout-expiry">Expiry Date</label>
+                                    <label class="form-group__label" for="checkout-expiry" data-i18n="checkout.expiry">Expiry Date</label>
                                     <input type="text" id="checkout-expiry" class="form-group__input" placeholder="MM/YY" maxlength="5">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-group__label" for="checkout-cvv">CVV</label>
+                                    <label class="form-group__label" for="checkout-cvv" data-i18n="checkout.cvv">CVV</label>
                                     <input type="text" id="checkout-cvv" class="form-group__input" placeholder="123" maxlength="4">
                                 </div>
                             </div>
@@ -215,15 +215,15 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-group__label" for="checkout-notes">Order Notes (Optional)</label>
+                            <label class="form-group__label" for="checkout-notes" data-i18n="checkout.notes">Order Notes (Optional)</label>
                             <textarea id="checkout-notes" class="form-group__textarea" placeholder="Special instructions for delivery..." rows="3"></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn--primary btn--full btn--lg" style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn--primary btn--full btn--lg" style="margin-top: 1rem;" data-i18n="checkout.place">
                             Place Order
                         </button>
 
-                        <p style="font-size: var(--font-size-xs); color: var(--color-gray); text-align: center; margin-top: 1rem; letter-spacing: 0.05em;">
+                        <p style="font-size: var(--font-size-xs); color: var(--color-gray); text-align: center; margin-top: 1rem; letter-spacing: 0.05em;" data-i18n="checkout.terms">
                             By placing your order, you agree to our Terms of Service and Privacy Policy.
                         </p>
                     </form>
@@ -231,7 +231,7 @@
 
                 <!-- Order Summary -->
                 <div class="checkout-summary">
-                    <h3>Order Summary</h3>
+                    <h3 data-i18n="checkout.summary">Order Summary</h3>
                     
                     <div id="checkout-items" class="checkout-items">
                         <!-- Rendered by JS -->
@@ -257,8 +257,8 @@
                         <polyline points="20 6 9 17 4 12"/>
                     </svg>
                 </div>
-                <h2>Order Confirmed!</h2>
-                <p>Thank you for your purchase.</p>
+                <h2 data-i18n="checkout.success.title">Order Confirmed!</h2>
+                <p data-i18n="checkout.success.sub">Thank you for your purchase.</p>
                 <p id="checkout-order-id" style="font-size: var(--font-size-lg); color: var(--color-white); font-weight: 500;"></p>
                 <p style="color: var(--color-gray);">You will receive a confirmation email shortly.</p>
                 <a href="shop.html" class="btn btn--primary">Continue Shopping</a>
@@ -273,37 +273,33 @@
         <div class="container">
             <div class="footer__inner">
                 <div class="footer__social">
-                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                    <a href="https://www.instagram.com/ft.bysabr?igsh=MXFiemdocWk0aWlnbA==" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
                         </svg>
                     </a>
-                    <a href="#" class="footer__social-link" aria-label="Twitter">
+                    <a href="https://t.me/sabr_sf0" class="footer__social-link" aria-label="Telegram" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="footer__social-link" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
                         </svg>
                     </a>
                 </div>
                 <div class="footer__logo">bysabr</div>
                 <div class="footer__links">
-                    <a href="#" class="footer__link">Privacy Policy</a>
-                    <a href="#" class="footer__link">Terms of Service</a>
-                    <a href="#" class="footer__link">Shipping & Returns</a>
+                    <a href="#" class="footer__link" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" class="footer__link" data-i18n="footer.terms">Terms of Service</a>
+                    <a href="#" class="footer__link" data-i18n="footer.shipping">Shipping &amp; Returns</a>
                 </div>
-                <p class="footer__copyright">&copy; 2026 bysabr. All rights reserved.</p>
+                <p class="footer__copyright" data-i18n="footer.copy">&copy; 2026 bysabr. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
     <script>
         // ========================================
@@ -545,12 +541,33 @@
                 payment: document.querySelector('input[name="payment"]:checked').value,
                 notes: document.getElementById('checkout-notes').value,
                 status: 'pending',
+                stockDeducted: false,
                 date: new Date().toISOString()
             };
 
             // Save order
             orders.push(order);
             localStorage.setItem('bysabr_orders', JSON.stringify(orders));
+
+            // Also send to bysabr CRM
+            const CRM_URL = 'http://localhost:3002';
+            fetch(CRM_URL + '/api/shop/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    secret: 'bysabr_shop_key_2026',
+                    customer: order.customer,
+                    shipping: order.shipping,
+                    items: order.items,
+                    subtotal: order.subtotal,
+                    discount: order.discount,
+                    shippingCost: order.shippingCost,
+                    total: order.total,
+                    payment: order.payment,
+                    promoCode: order.promoCode,
+                    notes: order.notes
+                })
+            }).catch(() => {}); // Fail silently if CRM is offline
 
             // Save/update customer
             const customers = JSON.parse(localStorage.getItem('bysabr_customers')) || [];

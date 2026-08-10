@@ -27,8 +27,8 @@
 
             <!-- Navigation -->
             <nav class="header__nav">
-                <a href="shop.html" class="header__nav-link">Shop</a>
-                <a href="contacts.html" class="header__nav-link">Contacts</a>
+                <a href="shop.html" class="header__nav-link" data-i18n="nav.shop">Shop</a>
+                <a href="contacts.html" class="header__nav-link" data-i18n="nav.contacts">Contacts</a>
             </nav>
 
             <!-- Actions -->
@@ -54,7 +54,6 @@
                         <a href="#" class="account-dropdown__item">Sign In</a>
                         <a href="#" class="account-dropdown__item">Orders</a>
                         <a href="#" class="account-dropdown__item">Profile</a>
-                        <a href="admin.html" class="account-dropdown__item">Admin Panel</a>
                     </div>
                 </div>
 
@@ -85,7 +84,7 @@
         <div class="container">
             <!-- Contacts Header -->
             <header class="contacts-header fade-in">
-                <h1 class="contacts-header__title">Contact Us</h1>
+                <h1 class="contacts-header__title" data-i18n="contacts.title">Contact Us</h1>
             </header>
 
             <!-- Contacts Content -->
@@ -94,24 +93,24 @@
                 <div class="contact-form fade-in">
                     <form id="contact-form">
                         <div class="form-group">
-                            <label class="form-group__label" for="contact-name">Name</label>
-                            <input type="text" id="contact-name" class="form-group__input" placeholder="Your name" required>
+                            <label class="form-group__label" for="contact-name" data-i18n="contacts.name">Name</label>
+                            <input type="text" id="contact-name" class="form-group__input" placeholder="Your name" data-i18n-ph="auth.name.ph" required>
                             <p class="form-group__error" style="display: none;">Please enter your name</p>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-group__label" for="contact-email">Email</label>
-                            <input type="email" id="contact-email" class="form-group__input" placeholder="your@email.com" required>
+                            <label class="form-group__label" for="contact-email" data-i18n="contacts.email">Email</label>
+                            <input type="email" id="contact-email" class="form-group__input" placeholder="your@email.com" data-i18n-ph="auth.email.reg.ph" required>
                             <p class="form-group__error" style="display: none;">Please enter a valid email</p>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-group__label" for="contact-phone">Phone (Optional)</label>
-                            <input type="tel" id="contact-phone" class="form-group__input" placeholder="+1 (555) 000-0000">
+                            <label class="form-group__label" for="contact-phone" data-i18n="contacts.phone.opt">Phone (Optional)</label>
+                            <input type="tel" id="contact-phone" class="form-group__input" placeholder="+992 000 000 000">
                         </div>
 
                         <div class="form-group">
-                            <label class="form-group__label" for="contact-country">Country *</label>
+                            <label class="form-group__label" for="contact-country" data-i18n="contacts.country">Country *</label>
                             <select id="contact-country" class="form-group__input" required>
                                 <option value="" disabled selected>Select your country</option>
                                 <option value="Afghanistan">Afghanistan</option>
@@ -203,23 +202,23 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-group__label" for="contact-message">Message</label>
+                            <label class="form-group__label" for="contact-message" data-i18n="contacts.message">Message</label>
                             <textarea id="contact-message" class="form-group__textarea" placeholder="How can we help you?" required></textarea>
                             <p class="form-group__error" style="display: none;">Please enter your message</p>
                         </div>
 
-                        <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+                        <button type="submit" class="btn btn--primary btn--full" data-i18n="contacts.send">Send Message</button>
                     </form>
 
                     <div class="form-success">
-                        <p>Thank you for your message!</p>
-                        <p style="margin-top: 0.5rem; color: var(--color-light-gray);">We'll get back to you within 24 hours.</p>
+                        <p data-i18n="contacts.success">Thank you for your message!</p>
+                        <p style="margin-top: 0.5rem; color: var(--color-light-gray);" data-i18n="contacts.success.sub">We'll get back to you within 24 hours.</p>
                     </div>
                 </div>
 
                 <!-- Contact Info -->
                 <div class="contact-info fade-in">
-                    <h2 class="contact-info__title">Get in Touch</h2>
+                    <h2 class="contact-info__title" data-i18n="contacts.touch">Get in Touch</h2>
 
                     <div class="contact-info__item">
                         <p class="contact-info__label">Email</p>
@@ -231,16 +230,16 @@
                     <div class="contact-info__item">
                         <p class="contact-info__label">Phone</p>
                         <p class="contact-info__value">
-                            <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                            <a href="tel:+992094136666">094 13 6666</a>
                         </p>
                     </div>
 
                     <div class="contact-info__item">
                         <p class="contact-info__label">Address</p>
                         <p class="contact-info__value">
-                            123 Fashion Avenue<br>
-                            New York, NY 10001<br>
-                            United States
+                            Rudaki Avenue<br>
+                            Dushanbe, 734000<br>
+                            Tajikistan
                         </p>
                     </div>
 
@@ -254,9 +253,9 @@
 
                     <!-- Map -->
                     <div class="contact-map">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-73.98823892413091!3d40.74844047138558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b30eac9f%3A0xaca05ca48ab5ac2c!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1701234567890!5m2!1sen!2sus" 
-                            width="100%" 
+                        <iframe
+                            src="https://www.google.com/maps?q=Dushanbe,%20Tajikistan&output=embed"
+                            width="100%"
                             height="100%" 
                             style="border:0;" 
                             allowfullscreen="" 
@@ -278,27 +277,22 @@
             <div class="footer__inner">
                 <!-- Social Links -->
                 <div class="footer__social">
-                    <a href="#" class="footer__social-link" aria-label="Instagram">
+                    <a href="https://www.instagram.com/ft.bysabr?igsh=MXFiemdocWk0aWlnbA==" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
                         </svg>
                     </a>
-                    <a href="#" class="footer__social-link" aria-label="Twitter">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="footer__social-link" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                        </svg>
-                    </a>
-                    <a href="#" class="footer__social-link" aria-label="TikTok">
+                    <a href="https://www.tiktok.com/@ft.bysabr?_r=1&_t=ZS-98NkTUgXfHs" class="footer__social-link" aria-label="TikTok" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+                        </svg>
+                    </a>
+                    <a href="https://t.me/sabr_sf0" class="footer__social-link" aria-label="Telegram" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
                         </svg>
                     </a>
                 </div>
@@ -308,13 +302,13 @@
 
                 <!-- Links -->
                 <div class="footer__links">
-                    <a href="#" class="footer__link">Privacy Policy</a>
-                    <a href="#" class="footer__link">Terms of Service</a>
-                    <a href="#" class="footer__link">Shipping & Returns</a>
+                    <a href="#" class="footer__link" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" class="footer__link" data-i18n="footer.terms">Terms of Service</a>
+                    <a href="#" class="footer__link" data-i18n="footer.shipping">Shipping &amp; Returns</a>
                 </div>
 
                 <!-- Copyright -->
-                <p class="footer__copyright">© 2026 bysabr. All rights reserved.</p>
+                <p class="footer__copyright" data-i18n="footer.copy">© 2026 bysabr. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -325,7 +319,7 @@
     <div class="cart-overlay"></div>
     <aside class="cart-sidebar">
         <div class="cart-sidebar__header">
-            <h3 class="cart-sidebar__title">Your Cart</h3>
+            <h3 class="cart-sidebar__title" data-i18n="cart.title">Your Cart</h3>
             <button class="cart-sidebar__close" aria-label="Close cart">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"/>
@@ -340,34 +334,34 @@
 
         <div class="cart-sidebar__promo">
             <form class="promo-form" onsubmit="event.preventDefault(); applyPromoCode();">
-                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code">
-                <button type="button" id="promo-apply" class="promo-form__btn">Apply</button>
+                <input type="text" id="promo-input" class="promo-form__input" placeholder="Promo code" data-i18n-ph="cart.promo.ph">
+                <button type="button" id="promo-apply" class="promo-form__btn" data-i18n="cart.promo.apply">Apply</button>
             </form>
             <p id="promo-message" class="promo-message"></p>
         </div>
 
         <div class="cart-sidebar__summary">
             <div class="cart-summary__row">
-                <span>Subtotal</span>
+                <span data-i18n="cart.subtotal">Subtotal</span>
                 <span id="cart-subtotal">$0</span>
             </div>
             <div class="cart-summary__row discount" style="display: none;">
-                <span>Discount</span>
+                <span data-i18n="cart.discount">Discount</span>
                 <span id="cart-discount">-$0</span>
             </div>
             <div class="cart-summary__row">
-                <span>Shipping</span>
-                <span>Calculated at checkout</span>
+                <span data-i18n="cart.shipping">Shipping</span>
+                <span data-i18n="cart.shipping.calc">Calculated at checkout</span>
             </div>
             <div class="cart-summary__row total">
-                <span>Total</span>
+                <span data-i18n="cart.total">Total</span>
                 <span id="cart-total">$0</span>
             </div>
         </div>
 
         <div class="cart-sidebar__actions">
-            <button class="btn btn--primary btn--full">Checkout</button>
-            <span class="cart-sidebar__continue" onclick="closeCart()">Continue Shopping</span>
+            <button class="btn btn--primary btn--full" data-i18n="cart.checkout">Checkout</button>
+            <span class="cart-sidebar__continue" onclick="closeCart()" data-i18n="cart.continue">Continue Shopping</span>
         </div>
     </aside>
 
@@ -387,25 +381,25 @@
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" class="search-modal__input" placeholder="Search products...">
+                <input type="text" class="search-modal__input" placeholder="Search products..." data-i18n-ph="search.ph">
             </form>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Recent Searches</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.recent">Recent Searches</h4>
                 <div id="recent-searches" class="search-modal__recent-searches">
                     <!-- Rendered by JavaScript -->
                 </div>
             </div>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Recently Viewed</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.viewed">Recently Viewed</h4>
                 <div id="recent-views" class="search-modal__recent-views">
                     <!-- Rendered by JavaScript -->
                 </div>
             </div>
 
             <div class="search-modal__section">
-                <h4 class="search-modal__section-title">Search Results</h4>
+                <h4 class="search-modal__section-title" data-i18n="search.results">Search Results</h4>
                 <div id="search-results">
                     <!-- Rendered by JavaScript -->
                 </div>
@@ -436,21 +430,21 @@
                 <p class="product-modal__price">$0</p>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Color</p>
+                    <p class="product-modal__option-label" data-i18n="product.color">Color</p>
                     <div class="color-swatches">
                         <!-- Rendered by JavaScript -->
                     </div>
                 </div>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Size</p>
+                    <p class="product-modal__option-label" data-i18n="product.size">Size</p>
                     <div class="size-options">
                         <!-- Rendered by JavaScript -->
                     </div>
                 </div>
 
                 <div class="product-modal__option">
-                    <p class="product-modal__option-label">Quantity</p>
+                    <p class="product-modal__option-label" data-i18n="product.quantity">Quantity</p>
                     <div class="quantity-selector">
                         <button class="quantity-selector__btn" onclick="updateQuantity(-1)">−</button>
                         <span class="quantity-selector__value">1</span>
@@ -459,14 +453,15 @@
                 </div>
 
                 <div class="product-modal__actions">
-                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()">Add to Cart</button>
-                    <button class="btn btn--outline btn--full" onclick="buyNow()">Buy Now</button>
+                    <button class="btn btn--primary btn--full" onclick="addToCartFromModal()" data-i18n="product.add">Add to Cart</button>
+                    <button class="btn btn--outline btn--full" onclick="buyNow()" data-i18n="product.buy">Buy Now</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Scripts -->
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

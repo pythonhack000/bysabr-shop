@@ -5,190 +5,13 @@
 // ========================================
 // PRODUCT DATA
 // ========================================
-const products = [
-    {
-        id: 1,
-        name: "Classic Black Watch",
-        price: 299,
-        category: "Watches",
-        images: ["images/blackwatches.jpg"],
-        colors: [
-            { name: "Black", hex: "#0a0a0a" }
-        ],
-        sizes: ["One Size"],
-        description: "Elegant black watch with modern minimalist design. Premium stainless steel case with scratch-resistant sapphire crystal.",
-        isNew: true
-    },
-    {
-        id: 2,
-        name: "Ocean Blue Watch",
-        price: 289,
-        category: "Watches",
-        images: ["images/bluewatches.jpg"],
-        colors: [
-            { name: "Blue", hex: "#1e40af" }
-        ],
-        sizes: ["One Size"],
-        description: "Stunning blue dial watch for everyday elegance. Water-resistant up to 50 meters.",
-        isNew: true
-    },
-    {
-        id: 3,
-        name: "Sky Blue Collection Watch",
-        price: 279,
-        category: "Watches",
-        images: ["images/skybluewatches.jpg"],
-        colors: [
-            { name: "Sky Blue", hex: "#38bdf8" }
-        ],
-        sizes: ["One Size"],
-        description: "Light blue watch with a fresh, contemporary look. Japanese quartz movement.",
-        isNew: true
-    },
-    {
-        id: 4,
-        name: "All Blue Premium Watch",
-        price: 349,
-        category: "Watches",
-        images: ["images/allbluewatches.jpg"],
-        colors: [
-            { name: "Blue", hex: "#3b82f6" }
-        ],
-        sizes: ["One Size"],
-        description: "Full blue design watch for the bold and stylish. Limited edition piece.",
-        isNew: false
-    },
-    {
-        id: 5,
-        name: "Classic Red Watch",
-        price: 269,
-        category: "Watches",
-        images: ["images/redwatches.jpg"],
-        colors: [
-            { name: "Red", hex: "#dc2626" }
-        ],
-        sizes: ["One Size"],
-        description: "Vibrant red watch that makes a statement. Perfect for those who dare to stand out.",
-        isNew: false
-    },
-    {
-        id: 6,
-        name: "Elegant Gray Watch",
-        price: 259,
-        category: "Watches",
-        images: ["images/graywatches.jpg"],
-        colors: [
-            { name: "Gray", hex: "#6b7280" }
-        ],
-        sizes: ["One Size"],
-        description: "Sophisticated gray watch for professional settings. Versatile and timeless.",
-        isNew: false
-    },
-    {
-        id: 7,
-        name: "Sunset Orange Watch",
-        price: 279,
-        category: "Watches",
-        images: ["images/orangewatches.jpg"],
-        colors: [
-            { name: "Orange", hex: "#f97316" }
-        ],
-        sizes: ["One Size"],
-        description: "Bold orange watch with eye-catching appeal. Express your vibrant personality.",
-        isNew: true
-    },
-    {
-        id: 8,
-        name: "Pure White Watch",
-        price: 289,
-        category: "Watches",
-        images: ["images/whitewatches.jpg"],
-        colors: [
-            { name: "White", hex: "#ffffff" }
-        ],
-        sizes: ["One Size"],
-        description: "Clean white watch for a timeless look. Minimalist design meets luxury.",
-        isNew: false
-    },
-    {
-        id: 9,
-        name: "Black Wool Sweater",
-        price: 195,
-        category: "Knitwear",
-        images: ["images/blacksweater.jpg"],
-        colors: [
-            { name: "Black", hex: "#0a0a0a" }
-        ],
-        sizes: ["XS", "S", "M", "L", "XL"],
-        description: "Premium black wool sweater for cozy comfort. Made from 100% merino wool.",
-        isNew: true
-    },
-    {
-        id: 10,
-        name: "Blue Cashmere Sweater",
-        price: 225,
-        category: "Knitwear",
-        images: ["images/bluesweater.jpg"],
-        colors: [
-            { name: "Blue", hex: "#2563eb" }
-        ],
-        sizes: ["XS", "S", "M", "L", "XL"],
-        description: "Soft cashmere blend sweater in beautiful blue. Luxuriously soft and warm.",
-        isNew: false
-    },
-    {
-        id: 11,
-        name: "Gray Merino Sweater",
-        price: 185,
-        category: "Knitwear",
-        images: ["images/graysweater.jpg"],
-        colors: [
-            { name: "Gray", hex: "#9ca3af" }
-        ],
-        sizes: ["XS", "S", "M", "L", "XL"],
-        description: "Classic gray merino wool sweater. Essential wardrobe staple.",
-        isNew: false
-    },
-    {
-        id: 12,
-        name: "Red Statement Sweater",
-        price: 195,
-        category: "Knitwear",
-        images: ["images/redsweater.jpg"],
-        colors: [
-            { name: "Red", hex: "#ef4444" }
-        ],
-        sizes: ["XS", "S", "M", "L", "XL"],
-        description: "Bold red sweater for making an impression. Stand out in any crowd.",
-        isNew: true
-    },
-    {
-        id: 13,
-        name: "White Cotton Sweater",
-        price: 175,
-        category: "Knitwear",
-        images: ["images/whitesweater.jpg"],
-        colors: [
-            { name: "White", hex: "#f9fafb" }
-        ],
-        sizes: ["XS", "S", "M", "L", "XL"],
-        description: "Clean white sweater perfect for any occasion. Breathable organic cotton.",
-        isNew: false
-    },
-    {
-        id: 14,
-        name: "Portable Power Bank",
-        price: 79,
-        category: "Accessories",
-        images: ["images/powerbank.jpg"],
-        colors: [
-            { name: "Black", hex: "#0a0a0a" }
-        ],
-        sizes: ["One Size"],
-        description: "High-capacity 20000mAh power bank for all your devices. Fast charging support.",
-        isNew: true
-    }
-];
+const products = [];
+
+// One-time reset: clear any old hardcoded products from previous versions
+if (localStorage.getItem('bysabr_products_version') !== '2') {
+    localStorage.removeItem('bysabr_admin_products');
+    localStorage.setItem('bysabr_products_version', '2');
+}
 
 // ========================================
 // DYNAMIC PRODUCTS - Load from localStorage if admin has saved products
@@ -282,32 +105,27 @@ function updateAccountUI() {
                 <div class="account-dropdown__divider"></div>
                 <a href="#" class="account-dropdown__item" onclick="viewOrders(); return false;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
-                    My Orders
+                    ${typeof t === 'function' ? t('nav.orders') : 'My Orders'}
                 </a>
                 <a href="admin.html" class="account-dropdown__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                    Admin Panel
+                    ${typeof t === 'function' ? t('nav.admin') : 'Admin Panel'}
                 </a>
                 <div class="account-dropdown__divider"></div>
                 <a href="#" class="account-dropdown__item account-dropdown__item--logout" onclick="logoutUser(); return false;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                    Sign Out
+                    ${typeof t === 'function' ? t('nav.signout') : 'Sign Out'}
                 </a>
             `;
         } else {
             dropdown.innerHTML = `
                 <a href="#" class="account-dropdown__item" onclick="openAuthModal('login'); return false;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                    Sign In
+                    ${typeof t === 'function' ? t('nav.signin') : 'Sign In'}
                 </a>
                 <a href="#" class="account-dropdown__item" onclick="openAuthModal('register'); return false;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                    Create Account
-                </a>
-                <div class="account-dropdown__divider"></div>
-                <a href="admin.html" class="account-dropdown__item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                    Admin Panel
+                    ${typeof t === 'function' ? t('nav.create') : 'Create Account'}
                 </a>
             `;
         }
@@ -327,28 +145,42 @@ function viewOrders() {
         document.body.appendChild(modal);
     }
 
+    const sorted = [...userOrders].sort((a,b) => new Date(b.date) - new Date(a.date));
     modal.className = 'auth-modal active';
     modal.innerHTML = `
         <div class="auth-modal__backdrop" onclick="this.parentElement.classList.remove('active')"></div>
-        <div class="auth-modal__content" style="max-width: 600px;">
+        <div class="auth-modal__content" style="max-width:680px;max-height:80vh;overflow-y:auto;">
             <button class="auth-modal__close" onclick="this.closest('.auth-modal').classList.remove('active')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-            <h2 class="auth-modal__title">My Orders</h2>
-            ${userOrders.length === 0 ? '<p style="color: var(--color-gray); text-align: center; padding: 2rem 0;">No orders yet</p>' : 
-            userOrders.map(o => `
-                <div class="order-card">
-                    <div class="order-card__header">
-                        <span class="order-card__id">Order #${o.id}</span>
-                        <span class="order-card__status order-card__status--${o.status}">${o.status}</span>
+            <h2 class="auth-modal__title">${typeof t === 'function' ? t('orders.title') : 'My Orders'}</h2>
+            ${sorted.length === 0
+                ? `<p style="color:var(--color-gray);text-align:center;padding:2rem 0;">${typeof t === 'function' ? t('orders.empty') : 'No orders yet'}</p>`
+                : sorted.map(o => `
+                <div class="my-order-card">
+                    <div class="my-order-card__header">
+                        <div>
+                            <span class="my-order-card__id">Order #${o.id}</span>
+                            <span class="my-order-card__date">${new Date(o.date).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})}</span>
+                        </div>
+                        <span class="my-order-card__status my-order-card__status--${o.status||'pending'}">${o.status||'pending'}</span>
                     </div>
-                    <div class="order-card__items">${o.items.map(i => `<span>${i.name} ×${i.quantity}</span>`).join(', ')}</div>
-                    <div class="order-card__footer">
-                        <span>${new Date(o.date).toLocaleDateString()}</span>
-                        <span class="order-card__total">$${o.total.toFixed(0)}</span>
+                    <div class="my-order-card__items">
+                        ${(o.items||[]).map(item => `
+                        <div class="my-order-item">
+                            ${item.image ? `<img src="${item.image}" alt="${item.name}" class="my-order-item__img" onerror="this.style.display='none'">` : ''}
+                            <div class="my-order-item__info">
+                                <span class="my-order-item__name">${item.name}</span>
+                                <span class="my-order-item__meta">${[item.color, item.size].filter(Boolean).join(' · ')} &nbsp;×${item.quantity}</span>
+                            </div>
+                            <span class="my-order-item__price">$${(item.price * item.quantity).toFixed(0)}</span>
+                        </div>`).join('')}
                     </div>
-                </div>
-            `).join('')}
+                    <div class="my-order-card__footer">
+                        ${o.shipping ? `<span class="my-order-card__ship">${o.shipping.city || ''} ${o.shipping.country || ''}</span>` : '<span></span>'}
+                        <span class="my-order-card__total">${typeof t === 'function' ? t('orders.total') : 'Total'}: $${(o.total||0).toFixed(0)}</span>
+                    </div>
+                </div>`).join('')}
         </div>
     `;
 }
@@ -385,30 +217,30 @@ function renderAuthModal(modal, mode) {
             </button>
             
             <div class="auth-modal__header">
-                <h2 class="auth-modal__title">${isLogin ? 'Welcome Back' : 'Create Account'}</h2>
-                <p class="auth-modal__subtitle">${isLogin ? 'Sign in to your bysabr account' : 'Join us for exclusive access'}</p>
+                <h2 class="auth-modal__title">${isLogin ? (typeof t==='function'?t('auth.welcome'):'Welcome Back') : (typeof t==='function'?t('auth.create'):'Create Account')}</h2>
+                <p class="auth-modal__subtitle">${isLogin ? (typeof t==='function'?t('auth.welcome.sub'):'Sign in to your bysabr account') : (typeof t==='function'?t('auth.create.sub'):'Join us for exclusive access')}</p>
             </div>
-            
+
             <div class="auth-modal__tabs">
-                <button class="auth-modal__tab ${isLogin ? 'active' : ''}" onclick="renderAuthModal(this.closest('.auth-modal'), 'login')">Sign In</button>
-                <button class="auth-modal__tab ${!isLogin ? 'active' : ''}" onclick="renderAuthModal(this.closest('.auth-modal'), 'register')">Sign Up</button>
+                <button class="auth-modal__tab ${isLogin ? 'active' : ''}" onclick="renderAuthModal(this.closest('.auth-modal'), 'login')">${typeof t==='function'?t('auth.signin'):'Sign In'}</button>
+                <button class="auth-modal__tab ${!isLogin ? 'active' : ''}" onclick="renderAuthModal(this.closest('.auth-modal'), 'register')">${typeof t==='function'?t('auth.signup'):'Sign Up'}</button>
             </div>
-            
+
             <form class="auth-modal__form" onsubmit="event.preventDefault(); handleAuth('${mode}')">
                 ${!isLogin ? `
                 <div class="auth-form-group">
-                    <label class="auth-form-group__label">Full Name</label>
-                    <input type="text" id="auth-name" class="auth-form-group__input" placeholder="Your name" required>
+                    <label class="auth-form-group__label">${typeof t==='function'?t('auth.name'):'Full Name'}</label>
+                    <input type="text" id="auth-name" class="auth-form-group__input" placeholder="${typeof t==='function'?t('auth.name.ph'):'Your name'}" required>
                 </div>
                 ` : ''}
                 <div class="auth-form-group">
-                    <label class="auth-form-group__label">Email</label>
-                    <input type="email" id="auth-email" class="auth-form-group__input" placeholder="your@email.com" required>
+                    <label class="auth-form-group__label">${isLogin ? (typeof t==='function'?t('auth.email'):'Email or Username') : (typeof t==='function'?t('auth.email.register'):'Email')}</label>
+                    <input type="${isLogin ? 'text' : 'email'}" id="auth-email" class="auth-form-group__input" placeholder="${isLogin ? (typeof t==='function'?t('auth.email.ph'):'your@email.com or admin') : (typeof t==='function'?t('auth.email.reg.ph'):'your@email.com')}" required>
                 </div>
                 <div class="auth-form-group">
-                    <label class="auth-form-group__label">Password</label>
+                    <label class="auth-form-group__label">${typeof t==='function'?t('auth.password'):'Password'}</label>
                     <div class="auth-form-group__password-wrap">
-                        <input type="password" id="auth-password" class="auth-form-group__input" placeholder="${isLogin ? 'Your password' : 'Create a password'}" required minlength="6">
+                        <input type="password" id="auth-password" class="auth-form-group__input" placeholder="${isLogin ? (typeof t==='function'?t('auth.password.ph'):'Your password') : (typeof t==='function'?t('auth.password.new.ph'):'Create a password')}" required minlength="6">
                         <button type="button" class="auth-form-group__toggle-pw" onclick="togglePasswordVisibility(this)">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
@@ -418,14 +250,14 @@ function renderAuthModal(modal, mode) {
                 <p id="auth-error" class="auth-modal__error" style="display: none;"></p>
                 
                 <button type="submit" class="btn btn--primary btn--full auth-modal__submit">
-                    ${isLogin ? 'Sign In' : 'Create Account'}
+                    ${isLogin ? (typeof t==='function'?t('auth.signin'):'Sign In') : (typeof t==='function'?t('auth.create'):'Create Account')}
                 </button>
             </form>
-            
+
             <p class="auth-modal__footer">
-                ${isLogin ? 'Don\'t have an account?' : 'Already have an account?'}
+                ${isLogin ? (typeof t==='function'?t('auth.no-account'):"Don't have an account?") : (typeof t==='function'?t('auth.have-account'):'Already have an account?')}
                 <a href="#" onclick="event.preventDefault(); renderAuthModal(this.closest('.auth-modal'), '${isLogin ? 'register' : 'login'}')">
-                    ${isLogin ? 'Sign Up' : 'Sign In'}
+                    ${isLogin ? (typeof t==='function'?t('auth.signup'):'Sign Up') : (typeof t==='function'?t('auth.signin'):'Sign In')}
                 </a>
             </p>
         </div>
@@ -433,12 +265,21 @@ function renderAuthModal(modal, mode) {
 }
 
 function handleAuth(mode) {
-    const email = document.getElementById('auth-email').value;
+    const email = document.getElementById('auth-email').value.trim();
     const password = document.getElementById('auth-password').value;
     const errorEl = document.getElementById('auth-error');
-    
+
     let result;
     if (mode === 'login') {
+        // Check admin credentials
+        const adminPassword = localStorage.getItem('bysabr_admin_password') || 'by$abr01';
+        if ((email === 'admin' || email === 'admin@bysabr.com') && password === adminPassword) {
+            sessionStorage.setItem('bysabr_admin_logged_in', 'true');
+            setCurrentUser({ id: 0, name: 'Admin', email: 'admin@bysabr.com', isAdmin: true });
+            closeAuthModal();
+            showNotification('Welcome, Admin!');
+            return;
+        }
         result = loginUser(email, password);
     } else {
         const name = document.getElementById('auth-name').value;
@@ -564,7 +405,7 @@ function renderCart() {
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
             <div class="cart-sidebar__empty">
-                <p class="cart-sidebar__empty-text">Empty</p>
+                <p class="cart-sidebar__empty-text">${typeof t === 'function' ? t('cart.empty') : 'Your cart is empty'}</p>
             </div>
         `;
         updateCartSummary(0, 0);
@@ -733,11 +574,11 @@ function searchProducts(query) {
 }
 
 function renderSearchResults(results) {
-    const resultsContainer = document.querySelector('.search-modal__results');
+    const resultsContainer = document.getElementById('search-results');
     if (!resultsContainer) return;
 
     if (results.length === 0) {
-        resultsContainer.innerHTML = '<p class="search-modal__no-results">No products found</p>';
+        resultsContainer.innerHTML = `<p class="search-modal__no-results">${typeof t === 'function' ? t('shop.noresults') : 'No products found'}</p>`;
         return;
     }
 
@@ -818,6 +659,9 @@ function openProductModal(productId) {
     const product = allProducts.find(p => p.id === productId);
     if (!product || !productModal) return;
 
+    // Reset quantity for fresh modal
+    modalQuantity = 1;
+
     // Add to recent views
     recentViews = recentViews.filter(id => id !== productId);
     recentViews.unshift(productId);
@@ -870,7 +714,7 @@ function openProductModal(productId) {
                 <p class="product-modal__description">${product.description}</p>
                 
                 <div class="product-modal__option">
-                    <label class="product-modal__label">Color</label>
+                    <label class="product-modal__label">${typeof t==='function'?t('product.color'):'Color'}</label>
                     <div class="product-modal__colors" id="modal-colors">
                         ${product.colors.map((color, i) => `
                             <button class="product-modal__color ${i === 0 ? 'active' : ''}" 
@@ -884,7 +728,7 @@ function openProductModal(productId) {
                 </div>
                 
                 <div class="product-modal__option">
-                    <label class="product-modal__label">Size</label>
+                    <label class="product-modal__label">${typeof t==='function'?t('product.size'):'Size'}</label>
                     <div class="product-modal__sizes" id="modal-sizes">
                         ${product.sizes.map((size, i) => `
                             <button class="product-modal__size ${i === 0 ? 'active' : ''}" 
@@ -897,7 +741,7 @@ function openProductModal(productId) {
                 </div>
                 
                 <div class="product-modal__quantity">
-                    <label class="product-modal__label">Quantity</label>
+                    <label class="product-modal__label">${typeof t==='function'?t('product.quantity'):'Quantity'}</label>
                     <div class="product-modal__quantity-control">
                         <button class="product-modal__qty-btn" onclick="updateModalQuantity(-1)">−</button>
                         <span id="modal-quantity">1</span>
@@ -906,7 +750,7 @@ function openProductModal(productId) {
                 </div>
                 
                 <button class="btn btn--primary btn--full product-modal__add" onclick="addProductFromModal(${product.id})">
-                    Add to Cart
+                    ${typeof t==='function'?t('product.add'):'Add to Cart'}
                 </button>
             </div>
         `;
@@ -983,7 +827,7 @@ function renderProducts(container, productList = products, limit = null) {
             <div class="product-card__image-wrapper">
                 <img src="${product.images[0]}" alt="${product.name}" class="product-card__image"
                      onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a1a%22 width=%22100%22 height=%22100%22/%3E</svg>'">
-                ${product.isNew ? '<span class="product-card__badge">New</span>' : ''}
+                ${product.quantity === 0 ? `<span class="product-card__badge product-card__badge--out">${typeof t==='function'?t('product.out'):'Out of Stock'}</span>` : (product.isNew ? `<span class="product-card__badge">${typeof t==='function'?t('product.new'):'New'}</span>` : '')}
                 <button class="product-card__quick-add" onclick="event.stopPropagation(); showQuickAddModal(${product.id})">
                     <svg class="quick-add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
@@ -996,6 +840,11 @@ function renderProducts(container, productList = products, limit = null) {
             <div class="product-card__info">
                 <a href="product.html?id=${product.id}" class="product-card__name" onclick="event.stopPropagation()">${product.name}</a>
                 <p class="product-card__price">${formatPrice(product.price)}</p>
+                ${product.colors && product.colors.length > 0 ? `
+                <div class="product-card__colors">
+                    ${product.colors.slice(0,6).map(c => `<span class="product-card__color-dot" style="background:${c.hex}" title="${c.name}"></span>`).join('')}
+                    ${product.colors.length > 6 ? `<span class="product-card__color-more">+${product.colors.length - 6}</span>` : ''}
+                </div>` : ''}
             </div>
         </div>
     `).join('');
@@ -1304,7 +1153,7 @@ function updateShopGrid() {
         renderProducts(shopGrid, filtered);
         const productCount = document.getElementById('product-count');
         if (productCount) {
-            productCount.textContent = filtered.length + ' products found';
+            productCount.textContent = filtered.length + ' ' + (typeof t === 'function' ? t('shop.found') : 'products found');
         }
     }
 }
@@ -1351,7 +1200,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Update product count
         const productCount = document.getElementById('product-count');
         if (productCount) {
-            productCount.textContent = getActiveProducts().length + ' products found';
+            productCount.textContent = getActiveProducts().length + ' ' + (typeof t === 'function' ? t('shop.found') : 'products found');
         }
     }
 
@@ -1441,7 +1290,7 @@ document.addEventListener('DOMContentLoaded', function() {
             renderProducts(shopGrid, filtered);
             const productCount = document.getElementById('product-count');
             if (productCount) {
-                productCount.textContent = filtered.length + ' products found';
+                productCount.textContent = filtered.length + ' ' + (typeof t === 'function' ? t('shop.found') : 'products found');
             }
         });
     }
@@ -1513,6 +1362,20 @@ document.addEventListener('DOMContentLoaded', function() {
             const messages = JSON.parse(localStorage.getItem('bysabr_messages')) || [];
             messages.push(msgData);
             localStorage.setItem('bysabr_messages', JSON.stringify(messages));
+
+            // Send to CRM
+            fetch('http://localhost:3002/api/shop/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    secret: 'bysabr_shop_key_2026',
+                    name: msgData.name,
+                    email: msgData.email,
+                    phone: msgData.phone,
+                    country: msgData.country,
+                    message: msgData.message
+                })
+            }).catch(() => {});
 
             // Open mailto if contact email is configured
             const contactEmail = localStorage.getItem('bysabr_contact_email');
@@ -1588,6 +1451,19 @@ document.addEventListener('DOMContentLoaded', function() {
     if (newsletterForm && newsletterSuccess) {
         newsletterForm.addEventListener('submit', function(e) {
             e.preventDefault();
+            // Save subscriber to localStorage for CRM
+            const email = (document.getElementById('newsletter-email') || {}).value || '';
+            const nameInput = newsletterForm.querySelector('input[type="text"]');
+            const prefSelect = newsletterForm.querySelector('select');
+            const name = nameInput ? nameInput.value.trim() : '';
+            const preference = prefSelect ? prefSelect.value : '';
+            if (email) {
+                const subs = JSON.parse(localStorage.getItem('bysabr_newsletter_subscribers') || '[]');
+                if (!subs.find(s => s.email === email)) {
+                    subs.push({ email, name, preference, date: new Date().toISOString(), status: 'active' });
+                    localStorage.setItem('bysabr_newsletter_subscribers', JSON.stringify(subs));
+                }
+            }
             this.style.display = 'none';
             newsletterSuccess.classList.add('show');
         });
@@ -1646,4 +1522,5 @@ document.addEventListener('DOMContentLoaded', function() {
 
         lastScroll = currentScroll;
     });
+
 });
