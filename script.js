@@ -1524,3 +1524,29 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
+// ============================================================
+// Обновление витрины после синхронизации с Supabase (sync.js).
+// Вызывается, когда с сервера пришли свежие товары/данные.
+// ============================================================
+window.bysabrRefreshUI = function () {
+    try {
+        if (typeof updateCartCount === 'function') updateCartCount();
+        if (typeof updateAccountUI === 'function') updateAccountUI();
+
+        var productsGrid = document.getElementById('products-grid');
+        if (productsGrid && typeof renderProducts === 'function') {
+            renderProducts(productsGrid, getActiveProducts(), 8);
+        }
+        var shopGrid = document.getElementById('shop-grid');
+        if (shopGrid && typeof renderProducts === 'function') {
+            if (typeof populateShopCategories === 'function') populateShopCategories();
+            renderProducts(shopGrid, getActiveProducts());
+            var productCount = document.getElementById('product-count');
+            if (productCount) {
+                productCount.textContent = getActiveProducts().length + ' ' +
+                    (typeof t === 'function' ? t('shop.found') : 'products found');
+            }
+        }
+    } catch (e) { console.warn('[BYSABR] refresh UI error', e); }
+};

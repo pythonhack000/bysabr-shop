@@ -3140,6 +3140,23 @@ function renderRegisteredUsers() {
     }).join('');
 }
 
+// ============================================================
+// Обновление админки после синхронизации с Supabase (sync.js).
+// Перерисовывает все таблицы, чтобы новые заказы/данные с других
+// устройств появлялись без перезагрузки страницы.
+// ============================================================
+window.bysabrRefreshUI = function () {
+    try {
+        if (typeof renderDashboardWidgets === 'function' && document.getElementById('section-dashboard')) renderDashboardWidgets();
+        if (typeof renderProductsTable === 'function' && document.getElementById('products-table-body')) renderProductsTable();
+        if (typeof renderOrdersTable === 'function' && document.getElementById('orders-table-body')) renderOrdersTable();
+        if (typeof renderCustomersTable === 'function' && document.getElementById('customers-table-body')) renderCustomersTable();
+        if (typeof renderCategoriesList === 'function' && document.getElementById('categories-list')) renderCategoriesList();
+        if (typeof renderPromoCodes === 'function' && document.getElementById('promo-codes-list')) renderPromoCodes();
+        if (typeof renderMessagesList === 'function' && document.getElementById('messages-list')) renderMessagesList();
+    } catch (e) { console.warn('[BYSABR] admin refresh error', e); }
+};
+
 // ========================================
 // INITIALIZE
 // ========================================
