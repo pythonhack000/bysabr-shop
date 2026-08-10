@@ -144,7 +144,7 @@
             sb.from('store').upsert(
                 { key: key, value: null, updated_at: new Date().toISOString() },
                 { onConflict: 'key' }
-            ).catch(function () {});
+            ).then(function () {}, function () {});
         }
     };
 
