@@ -11,6 +11,9 @@ const TRANSLATIONS = {
     'nav.orders': 'My Orders',
     'nav.signout': 'Sign Out',
     'nav.admin': 'Admin Panel',
+    'nav.search': 'Search',
+    'nav.language': 'Language',
+    'nav.menu': 'Menu',
 
     'hero.title': 'New Arrivals',
     'hero.subtitle': 'Discover our latest collection',
@@ -157,6 +160,9 @@ const TRANSLATIONS = {
     'nav.orders': 'Мои заказы',
     'nav.signout': 'Выйти',
     'nav.admin': 'Панель админа',
+    'nav.search': 'Поиск',
+    'nav.language': 'Язык',
+    'nav.menu': 'Меню',
 
     'hero.title': 'Новинки',
     'hero.subtitle': 'Откройте нашу последнюю коллекцию',
@@ -303,6 +309,9 @@ const TRANSLATIONS = {
     'nav.orders': 'Фармоишҳоям',
     'nav.signout': 'Баромадан',
     'nav.admin': 'Идоракунӣ',
+    'nav.search': 'Ҷустуҷӯ',
+    'nav.language': 'Забон',
+    'nav.menu': 'Меню',
 
     'hero.title': 'Молҳои нав',
     'hero.subtitle': 'Коллексияи охирини моро кашф кунед',

@@ -1408,15 +1408,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Mobile menu toggle
-    const mobileToggle = document.querySelector('.header__mobile-toggle');
-    const headerNav = document.querySelector('.header__nav');
-    if (mobileToggle && headerNav) {
-        mobileToggle.addEventListener('click', function() {
-            this.classList.toggle('active');
-            headerNav.classList.toggle('active');
-        });
-    }
+    // Mobile slide-in drawer (left) — holds nav, search and language on phones
+    initMobileDrawer();
 
     // Account dropdown toggle
     document.querySelectorAll('[data-account-toggle]').forEach(btn => {
@@ -1524,6 +1517,89 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
+// ============================================================
+// Мобильное меню-шторка (слева): навигация, поиск и выбор языка.
+// Профиль и корзина остаются в шапке. Строится один раз на любой
+// странице, работает только на телефонах (шапка прячет пункты).
+// ============================================================
+function initMobileDrawer() {
+    const inner = document.querySelector('.header__inner');
+    const toggle = document.querySelector('.header__mobile-toggle');
+    if (!inner || !toggle || document.querySelector('.mobile-drawer')) return;
+
+    // Гамбургер — в левую колонку шапки
+    inner.insertBefore(toggle, inner.firstChild);
+
+    // Ссылки берём из существующей навигации (с их data-i18n)
+    const links = Array.from(document.querySelectorAll('.header__nav .header__nav-link')).map(function (a) {
+        const key = a.getAttribute('data-i18n');
+        return '<a href="' + a.getAttribute('href') + '" class="mobile-drawer__link"' +
+            (key ? ' data-i18n="' + key + '"' : '') + '>' + a.textContent.trim() + '</a>';
+    }).join('');
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'mobile-drawer-backdrop';
+
+    const drawer = document.createElement('aside');
+    drawer.className = 'mobile-drawer';
+    drawer.innerHTML =
+        '<div class="mobile-drawer__header">' +
+            '<span class="mobile-drawer__logo">bysabr</span>' +
+            '<button class="mobile-drawer__close" aria-label="Close">&times;</button>' +
+        '</div>' +
+        '<nav class="mobile-drawer__nav">' + links + '</nav>' +
+        '<button class="mobile-drawer__search" type="button">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>' +
+            '<span data-i18n="nav.search">Search</span>' +
+        '</button>' +
+        '<div class="mobile-drawer__lang">' +
+            '<div class="mobile-drawer__lang-label" data-i18n="nav.language">Language</div>' +
+            '<select class="mobile-lang-select" aria-label="Language">' +
+                '<option value="ru">Русский</option>' +
+                '<option value="en">English</option>' +
+                '<option value="tg">Тоҷикӣ</option>' +
+            '</select>' +
+        '</div>';
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
+    function openDrawer() {
+        drawer.classList.add('active');
+        backdrop.classList.add('active');
+        toggle.classList.add('active');
+        document.body.classList.add('no-scroll');
+    }
+    function closeDrawer() {
+        drawer.classList.remove('active');
+        backdrop.classList.remove('active');
+        toggle.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+    }
+
+    toggle.addEventListener('click', function () {
+        drawer.classList.contains('active') ? closeDrawer() : openDrawer();
+    });
+    backdrop.addEventListener('click', closeDrawer);
+    drawer.querySelector('.mobile-drawer__close').addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('.mobile-drawer__link').forEach(function (l) {
+        l.addEventListener('click', closeDrawer);
+    });
+    drawer.querySelector('.mobile-drawer__search').addEventListener('click', function () {
+        closeDrawer();
+        if (typeof openSearch === 'function') openSearch();
+    });
+
+    const sel = drawer.querySelector('.mobile-lang-select');
+    sel.value = localStorage.getItem('bysabr_lang') || 'ru';
+    sel.addEventListener('change', function () {
+        if (typeof setLang === 'function') setLang(sel.value);
+    });
+
+    // Перевести только что добавленные подписи (drawer появился после первого applyTranslations)
+    if (typeof applyTranslations === 'function') applyTranslations();
+}
 
 // ============================================================
 // Обновление витрины после синхронизации с Supabase (sync.js).
