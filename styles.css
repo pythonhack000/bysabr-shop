@@ -107,16 +107,16 @@ ul, ol { list-style: none; }
     border-bottom: 1px solid var(--glass-border);
     transition: all var(--transition-normal);
 }
-.header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--spacing-xl); }
-.header__logo { font-family: var(--font-display); font-size: var(--font-size-xl); font-weight: 400; letter-spacing: 0.3em; text-transform: lowercase; }
+.header__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 var(--spacing-xl); }
+.header__logo { justify-self: start; font-family: var(--font-display); font-size: var(--font-size-xl); font-weight: 400; letter-spacing: 0.3em; text-transform: lowercase; }
 .header__logo a { color: var(--color-white); transition: opacity var(--transition-fast); }
 .header__logo a:hover { opacity: 0.8; }
-.header__nav { display: flex; gap: var(--spacing-2xl); }
+.header__nav { display: flex; justify-self: center; gap: var(--spacing-2xl); }
 .header__nav-link { font-size: var(--font-size-sm); font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-light-gray); position: relative; padding: var(--spacing-sm) 0; }
 .header__nav-link::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1.5px; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light)); transition: all var(--transition-normal); transform: translateX(-50%); border-radius: var(--radius-full); }
 .header__nav-link:hover { color: var(--color-white); }
 .header__nav-link:hover::after { width: 100%; }
-.header__actions { display: flex; align-items: center; gap: var(--spacing-sm); }
+.header__actions { display: flex; justify-self: end; align-items: center; gap: var(--spacing-sm); }
 .lang-switcher { display: flex; align-items: center; gap: 2px; margin-right: var(--spacing-xs); }
 .lang-btn { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 4px 8px; border-radius: var(--radius-sm); color: var(--color-gray); background: transparent; border: 1px solid transparent; cursor: pointer; transition: all var(--transition-fast); }
 .lang-btn:hover { color: var(--color-light-gray); border-color: var(--glass-border); }
