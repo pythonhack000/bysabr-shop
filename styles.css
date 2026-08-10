@@ -189,6 +189,9 @@ body.no-scroll { overflow: hidden; }
 .btn--icon { width: 42px; height: 42px; padding: 0; border-radius: var(--radius-md); }
 
 /* PRODUCTS SECTION */
+.section-divider { display: flex; justify-content: center; align-items: center; padding: var(--spacing-2xl) 0; }
+.section-divider span { display: block; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--color-accent) 50%, transparent); position: relative; }
+.section-divider span::before { content: ''; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: var(--color-accent); border-radius: 50%; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 8px rgba(201,169,89,0.6); }
 .section { padding: var(--spacing-4xl) 0; }
 .section__header { text-align: center; margin-bottom: var(--spacing-3xl); }
 .section__title { font-family: var(--font-display); font-size: var(--font-size-3xl); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
