@@ -580,6 +580,8 @@ body.no-scroll { overflow: hidden; }
     .header__actions { gap: 4px; }
     .hero__title { font-size: var(--font-size-3xl); letter-spacing: 0.2em; }
     .section__title { font-size: var(--font-size-2xl); }
+    .newsletter__title { font-size: var(--font-size-2xl); letter-spacing: 0.08em; overflow-wrap: break-word; }
+    .newsletter__subtitle { padding: 0 var(--spacing-md); }
     .newsletter__input-group { flex-direction: column; }
     /* Footer tidy-up on phones */
     .footer { padding: var(--spacing-2xl) 0 var(--spacing-2xl); }
@@ -598,6 +600,7 @@ body.no-scroll { overflow: hidden; }
     :root { --spacing-xl: 1.5rem; --spacing-2xl: 2rem; --spacing-3xl: 3rem; --spacing-4xl: 4rem; }
     .products-grid { grid-template-columns: 1fr; }
     .hero__title { font-size: var(--font-size-2xl); }
+    .newsletter__title { font-size: var(--font-size-xl); letter-spacing: 0.03em; }
     .product-modal__content { padding: var(--spacing-xl); }
     .size-options { flex-wrap: wrap; }
     .footer__links { flex-direction: column; align-items: center; gap: var(--spacing-sm); }
